@@ -1,0 +1,23 @@
+node_modules/
+dist/
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.ruff_cache/
+spike-out*/
+batch-out*/
+examples/vite-react/public/mascots/
+apps/gallery/public/mascots/
+hero-frames/
+.env
+.env.*
+.kaggle/
+kaggle.json
+*.log
+.gstack/
+notebooks/kaggle/*/kernel-metadata.json
+
+# Local-only agent skills (vendored, not part of plushee)
+.claude/
+skills-lock.json

@@ -1,0 +1,245 @@
+{
+  "version": 1,
+  "templates": [
+    {
+      "name": "bear",
+      "file": "bear.glb",
+      "description": "A honey-brown bear with a beige muzzle. Warm and trustworthy: finance, health, kids.",
+      "tags": [
+        "bear",
+        "animal",
+        "warm",
+        "brown",
+        "finance"
+      ],
+      "palette": {
+        "a": "#c8875a",
+        "b": "#f3dcc0"
+      },
+      "bytes": 440896,
+      "source": {
+        "seed": 3
+      }
+    },
+    {
+      "name": "blob",
+      "file": "blob.glb",
+      "description": "A round, friendly blob with a cream belly. The most neutral pick: works for any app.",
+      "tags": [
+        "blob",
+        "simple",
+        "friendly",
+        "orange",
+        "default"
+      ],
+      "palette": {
+        "a": "#ff9466",
+        "b": "#ffe6cf"
+      },
+      "bytes": 440660,
+      "source": {
+        "seed": 1
+      }
+    },
+    {
+      "name": "bunny",
+      "file": "bunny.glb",
+      "description": "A pink bunny with tall rounded ears. Gentle onboarding, wellness and journaling apps.",
+      "tags": [
+        "bunny",
+        "rabbit",
+        "animal",
+        "pink",
+        "soft"
+      ],
+      "palette": {
+        "a": "#f7b2c4",
+        "b": "#fff5f7"
+      },
+      "bytes": 438436,
+      "source": {
+        "seed": 3
+      }
+    },
+    {
+      "name": "cat",
+      "file": "cat.glb",
+      "description": "A ginger chibi cat with a cream face. Pets, social and cozy consumer apps.",
+      "tags": [
+        "cat",
+        "animal",
+        "pet",
+        "orange",
+        "cozy"
+      ],
+      "palette": {
+        "a": "#f4a259",
+        "b": "#fff1dc"
+      },
+      "bytes": 446756,
+      "source": {
+        "seed": 1
+      }
+    },
+    {
+      "name": "chick",
+      "file": "chick.glb",
+      "description": "A sunny yellow chick with orange beak and feet. Beginners, learning and first-run screens.",
+      "tags": [
+        "chick",
+        "bird",
+        "yellow",
+        "new",
+        "beginner"
+      ],
+      "palette": {
+        "a": "#ffd23f",
+        "b": "#ff9f45"
+      },
+      "bytes": 445964,
+      "source": {
+        "seed": 1
+      }
+    },
+    {
+      "name": "cloud",
+      "file": "cloud.glb",
+      "description": "A puffy sky-blue cloud. Storage, sync, weather and anything that uploads.",
+      "tags": [
+        "cloud",
+        "weather",
+        "sky",
+        "blue",
+        "sync"
+      ],
+      "palette": {
+        "a": "#8ec5ff",
+        "b": "#f7fbff"
+      },
+      "bytes": 444144,
+      "source": {
+        "seed": 1
+      }
+    },
+    {
+      "name": "dino",
+      "file": "dino.glb",
+      "description": "A chubby mint baby dinosaur. Kids, games and offline or error screens.",
+      "tags": [
+        "dino",
+        "dinosaur",
+        "green",
+        "kids",
+        "playful"
+      ],
+      "palette": {
+        "a": "#7fd8b3",
+        "b": "#fff4d6"
+      },
+      "bytes": 444732,
+      "source": {
+        "seed": 1
+      }
+    },
+    {
+      "name": "frog",
+      "file": "frog.glb",
+      "description": "A little green frog with a pale belly. Habits, games, nature and growth apps.",
+      "tags": [
+        "frog",
+        "animal",
+        "green",
+        "nature",
+        "fun"
+      ],
+      "palette": {
+        "a": "#7ccf6b",
+        "b": "#f4f7c9"
+      },
+      "bytes": 437544,
+      "source": {
+        "seed": 1
+      }
+    },
+    {
+      "name": "ghost",
+      "file": "ghost.glb",
+      "description": "A soft lavender ghost. Good for empty states, dark modes and playful 404 pages.",
+      "tags": [
+        "ghost",
+        "spooky",
+        "cute",
+        "purple",
+        "night"
+      ],
+      "palette": {
+        "a": "#b9a7f2",
+        "b": "#f6f3ff"
+      },
+      "bytes": 442364,
+      "source": {
+        "seed": 1
+      }
+    },
+    {
+      "name": "otter",
+      "file": "otter.glb",
+      "description": "A baby otter with a cream face. Playful: chat, messaging and community apps.",
+      "tags": [
+        "otter",
+        "animal",
+        "water",
+        "brown",
+        "playful"
+      ],
+      "palette": {
+        "a": "#a8714f",
+        "b": "#f2dcc2"
+      },
+      "bytes": 451500,
+      "source": {
+        "seed": 2
+      }
+    },
+    {
+      "name": "penguin",
+      "file": "penguin.glb",
+      "description": "A chubby navy penguin with a white face and belly. Winter, cold-storage and calm apps.",
+      "tags": [
+        "penguin",
+        "bird",
+        "cold",
+        "blue",
+        "dark"
+      ],
+      "palette": {
+        "a": "#3d4f7d",
+        "b": "#f4f6fb"
+      },
+      "bytes": 448076,
+      "source": {
+        "seed": 2
+      }
+    },
+    {
+      "name": "robot",
+      "file": "robot.glb",
+      "description": "A round teal robot with an antenna ball. AI assistants, dev tools and automation.",
+      "tags": [
+        "robot",
+        "tech",
+        "ai",
+        "assistant",
+        "teal"
+      ],
+      "palette": {
+        "a": "#4fb3a9",
+        "b": "#e7eef0"
+      },
+      "bytes": 442948,
+      "source": {
+        "seed": 3
+      }
+    }
+  ]
+}

@@ -1,0 +1,39 @@
+name: Bug report
+description: Something in plushee does not work as documented.
+labels: [bug]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened
+      description: What you did, what you expected, and what you saw instead.
+    validations:
+      required: true
+  - type: textarea
+    id: repro
+    attributes:
+      label: How to reproduce
+      description: The smallest code or steps that show the problem. A StackBlitz or repo link is ideal.
+      render: tsx
+    validations:
+      required: true
+  - type: input
+    id: warning
+    attributes:
+      label: Console warning code
+      description: If the console shows a PLUSHEE_* warning, paste it here.
+  - type: input
+    id: versions
+    attributes:
+      label: Versions
+      description: plushee, three, react, and your bundler or framework.
+      placeholder: plushee 0.1.0, three 0.187.0, react 19.0.0, Vite 6
+    validations:
+      required: true
+  - type: input
+    id: browser
+    attributes:
+      label: Browser and OS
+      placeholder: Chrome 131 on Windows 11
+    validations:
+      required: true

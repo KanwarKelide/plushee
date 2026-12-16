@@ -6,7 +6,7 @@ Only the latest `0.x` release of the `plushee` npm package gets security fixes.
 
 ## Reporting a vulnerability
 
-Please do not open a public issue. Report it privately through GitHub: go to the [Security tab](https://github.com/KanwarKelide/plushee/security) and choose **Report a vulnerability**.
+Please do not open a public issue. Report it privately through GitHub: go to the [Security tab](https://github.com/KanwarKelide/plushee/security) and choose **Report a vulnerability**. If you cannot use GitHub, email [kelide1996@gmail.com](mailto:kelide1996@gmail.com).
 
 Include what you found, how to reproduce it and the version affected. You will get a reply within 7 days. Once a fix is released, the advisory is published with credit to you unless you prefer otherwise.
 

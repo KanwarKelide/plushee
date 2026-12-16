@@ -6,6 +6,6 @@ In short: be kind, assume good intent, and keep criticism about the work, not th
 
 ## Reporting
 
-If someone's behaviour breaks this code, contact the maintainer, [@KanwarKelide](https://github.com/KanwarKelide), privately: open a blank issue asking for a private channel, without including details. Reports are handled confidentially.
+If someone's behaviour breaks this code, contact the maintainer, [@KanwarKelide](https://github.com/KanwarKelide), privately at [kelide1996@gmail.com](mailto:kelide1996@gmail.com). Reports are handled confidentially.
 
 The maintainer may edit or remove comments, close issues, and block people who break this code, as described in the Covenant's enforcement guidelines.

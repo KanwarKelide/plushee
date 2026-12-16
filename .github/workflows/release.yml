@@ -5,7 +5,7 @@ on:
 
 permissions:
   contents: read
-  id-token: write # npm provenance
+  id-token: write # npm trusted publishing + provenance
 
 jobs:
   publish:
@@ -31,7 +31,8 @@ jobs:
           grep -q "^## \[$tag\]" CHANGELOG.md || { echo "CHANGELOG.md has no [$tag] section"; exit 1; }
       - run: pnpm -r typecheck
       - run: pnpm -r test
+      # npm trusted publishing (OIDC): no token. Needs npm CLI 11.5.1+ and the
+      # trusted publisher (KanwarKelide/plushee, release.yml) set on npmjs.com.
+      - run: npm install -g npm@11
       - run: npm publish --provenance --access public
         working-directory: packages/plushee
-        env:
-          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}

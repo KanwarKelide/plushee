@@ -1,0 +1,86 @@
+name: ci
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+jobs:
+  runtime:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: pnpm }
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm -r typecheck
+      - run: pnpm -r test
+      - run: node --test scripts/test/*.test.mjs
+      - run: pnpm --filter plushee build
+      - name: npm tarball holds no GLBs
+        run: |
+          cd packages/plushee
+          pnpm pack --pack-destination /tmp/pack
+          if tar -tzf /tmp/pack/*.tgz | grep -q '\.glb$'; then echo "GLB in npm tarball"; exit 1; fi
+          tar -tzf /tmp/pack/*.tgz | grep -qx 'package/LICENSE' || { echo "LICENSE missing from npm tarball"; exit 1; }
+
+  gallery:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: pnpm }
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm --filter gallery build
+      - name: every template has a thumbnail
+        run: |
+          for f in templates/*.glb; do n=$(basename "$f" .glb); test -f "apps/gallery/public/thumbs/$n.png" || { echo "missing thumb $n"; exit 1; }; done
+
+  smoke:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: pnpm }
+      - run: pnpm install --frozen-lockfile
+      - run: bash scripts/smoke-fresh-app.sh
+
+  pipeline:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: pnpm }
+      - uses: astral-sh/setup-uv@v6
+      - run: pnpm install --frozen-lockfile && pnpm --filter plushee build
+      - run: uv sync --project pipeline
+      - run: uv run ruff check . ../notebooks ../scripts
+        working-directory: pipeline
+      - run: uv run --project pipeline pytest pipeline -q
+
+  templates:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: pnpm }
+      - uses: astral-sh/setup-uv@v6
+      - run: pnpm install --frozen-lockfile && pnpm --filter plushee build
+      - run: node packages/plushee/bin/plushee.mjs validate templates/*.glb
+      - run: uv run --project pipeline live-mascot-pipeline check-templates templates
+
+  licences:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: pnpm }
+      - uses: astral-sh/setup-uv@v6
+      - run: pnpm install --frozen-lockfile
+      - run: uv sync --project pipeline --no-dev
+      - run: uv run --project pipeline --no-dev live-mascot-pipeline check-licenses

@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GLB viewer</title>
+<style>
+  html,body{margin:0;height:100%;font:14px system-ui,sans-serif;background:#9cc9c1}
+  #info{position:fixed;top:10px;left:10px;background:#fffc;padding:8px 12px;border-radius:10px;max-width:420px;white-space:pre-wrap}
+  #drop{position:fixed;inset:0;display:grid;place-items:center;pointer-events:none;color:#0008;font-size:20px}
+</style>
+</head>
+<body>
+<div id="drop">Drop .glb files here (spike meshes or *.marked.glb)</div>
+<div id="info">Axes: red +x, green +y, blue +z. Note which axis the face points along.</div>
+<script type="importmap">
+{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.187.0/build/three.module.js",
+"three/addons/":"https://cdn.jsdelivr.net/npm/three@0.187.0/examples/jsm/"}}
+</script>
+<script type="module">
+import * as THREE from 'three';
+import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+
+const renderer = new THREE.WebGLRenderer({ antialias: true });
+renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+document.body.appendChild(renderer.domElement);
+const scene = new THREE.Scene();
+scene.background = new THREE.Color('#9cc9c1');
+const camera = new THREE.PerspectiveCamera(35, 1, 0.01, 100);
+camera.position.set(0, 0.6, 3);
+const controls = new OrbitControls(camera, renderer.domElement);
+scene.add(new THREE.HemisphereLight(0xffffff, 0x887766, 1.2));
+const key = new THREE.DirectionalLight(0xffffff, 2); key.position.set(2, 3, 4); scene.add(key);
+scene.add(new THREE.AxesHelper(1.2));
+let current = null;
+const info = document.getElementById('info');
+
+function fit(obj) {
+  const box = new THREE.Box3().setFromObject(obj);
+  const size = box.getSize(new THREE.Vector3()).length();
+  const centre = box.getCenter(new THREE.Vector3());
+  obj.position.sub(centre);
+  camera.position.set(0, size * 0.25, size * 1.4);
+  controls.target.set(0, 0, 0);
+  controls.update();
+}
+
+function show(file) {
+  const url = URL.createObjectURL(file);
+  new GLTFLoader().load(url, (g) => {
+    if (current) scene.remove(current);
+    current = g.scene;
+    let tris = 0, meshes = 0;
+    current.traverse((o) => {
+      if (o.isMesh) {
+        meshes++;
+        tris += (o.geometry.index ? o.geometry.index.count : o.geometry.attributes.position.count) / 3;
+        if (!o.material || o.material.type === 'MeshBasicMaterial') o.material = new THREE.MeshStandardMaterial({ color: '#ff9466', roughness: 0.6 });
+      }
+    });
+    fit(current);
+    scene.add(current);
+    info.textContent = `${file.name}\nmeshes: ${meshes}  triangles: ${Math.round(tris)}\nAxes: red +x, green +y, blue +z.`;
+  });
+}
+
+addEventListener('dragover', (e) => e.preventDefault());
+addEventListener('drop', (e) => { e.preventDefault(); const f = e.dataTransfer.files[0]; if (f) show(f); });
+function size() { renderer.setSize(innerWidth, innerHeight); camera.aspect = innerWidth / innerHeight; camera.updateProjectionMatrix(); }
+addEventListener('resize', size); size();
+renderer.setAnimationLoop(() => { controls.update(); renderer.render(scene, camera); });
+</script>
+</body>
+</html>

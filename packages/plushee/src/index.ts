@@ -1,0 +1,10 @@
+export const VERSION = '0.1.0';
+export { MascotEngine } from './render/engine';
+export type { EngineOptions, RendererLike } from './render/engine';
+export { createMotion } from './motion/motion';
+export type { MascotState, MotionFrame, MotionInput } from './motion/motion';
+export { PRESETS } from './render/presets';
+export type { PresetName } from './render/presets';
+export { parseContract } from './contract/parse';
+export type { ParseResult } from './contract/parse';
+export type { MascotContract, Palette } from './contract/types';

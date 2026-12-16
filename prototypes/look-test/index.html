@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mascot look test</title>
+<meta name="claude:search" content="An interactive 3D look test for a cute mascot: a soft-toon version beside plush, clay and vinyl material presets. Move the cursor, hover or click the mascot, and switch app states like loading, error and success to see blink, breathing and squash-and-stretch written in code. Resembles a component playground or a character turntable.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: playful but exact, a toy maker's test bench.
+   IDEA: a turntable photo booth for one mascot; the stage is the page.
+   PICTURE: the live 3D mascot(s), large, on the palette's own muted ground.
+   COLOUR and TYPE: the mascot's three colours lead; Fredoka titles, Nunito text.
+   LAYOUT: modest title, full-width stage, one row of segmented controls, notes below. */
+:root{color-scheme:light dark;--bg:light-dark(#fbf8f4,#16130f);--ink:light-dark(#241c17,#f3ece4);--mut:light-dark(#6d5f55,#b9aa9d);--line:light-dark(#e6ddd3,#342c25);--chip:light-dark(#fff,#221d18);--acc:#e8643a;--stage:#9cc9c1}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Nunito,system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(20px,3vw,40px) max(4vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+h1{font:600 clamp(30px,4.4vw,46px)/1.05 Fredoka,Nunito,sans-serif;margin:0 0 8px;text-wrap:balance}
+.lede{margin:0;color:var(--mut);max-width:62ch}
+#stage{position:relative;height:clamp(380px,62vh,640px);border-radius:28px;background:var(--stage);overflow:hidden;transition:background .5s;touch-action:none;cursor:default}
+#stage canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.tag{position:absolute;bottom:16px;transform:translateX(-50%);font:600 14px/1 Nunito,sans-serif;color:#241c17;background:rgba(255,255,255,.72);padding:8px 12px;border-radius:99px;white-space:nowrap;pointer-events:none;transition:opacity .3s}
+.hint{position:absolute;top:14px;left:16px;font-size:13px;color:rgba(36,28,23,.7)}
+.ctl{display:flex;flex-wrap:wrap;gap:14px 28px;margin-top:18px;align-items:flex-end}
+.grp{display:flex;flex-direction:column;gap:6px}
+.grp>span{font-size:13px;color:var(--mut);font-weight:700}
+.seg{display:flex;flex-wrap:wrap;gap:4px;background:var(--line);padding:4px;border-radius:14px}
+.seg button{font:600 15px Nunito,sans-serif;min-height:44px;padding:0 14px;border:0;border-radius:10px;background:transparent;color:var(--ink);cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--chip);box-shadow:0 1px 3px rgba(0,0,0,.15)}
+.seg button:focus-visible,.sw:focus-visible,.copy:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.sws{display:flex;gap:8px}
+.sw{width:44px;height:44px;border-radius:12px;border:2px solid transparent;cursor:pointer;padding:0;display:grid;grid-template-columns:1fr 1fr;overflow:hidden}
+.sw[aria-pressed=true]{border-color:var(--ink)}
+.sw i{display:block}
+.code{display:flex;gap:10px;align-items:center;margin-top:22px;background:var(--chip);border:1px solid var(--line);border-radius:14px;padding:10px 10px 10px 16px}
+.code code{flex:1;font:14px/1.5 ui-monospace,Menlo,Consolas,monospace;overflow-wrap:anywhere}
+.copy{font:700 14px Nunito,sans-serif;min-height:44px;padding:0 16px;border-radius:10px;border:0;background:var(--ink);color:var(--bg);cursor:pointer}
+.notes{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:12px 32px;margin-top:22px}
+.notes h2{font:600 18px/1.2 Fredoka,sans-serif;margin:0 0 6px}
+.notes ul{margin:0;padding-left:18px;color:var(--mut)}
+.notes li{margin:2px 0}
+.small{font-size:13px;color:var(--mut);margin-top:14px}
+</style>
+</head>
+<body>
+<div class="band"><div class="wrap">
+  <h1>One mascot, four looks, all motion in code</h1>
+  <p class="lede">Soft toon on the left, a material preset on the right. Move your cursor, hover or click the mascot, then switch the app state.</p>
+
+  <div id="stage" style="margin-top:20px">
+    <div class="hint">Move, hover, click</div>
+    <div class="tag" id="tagL">Soft toon</div>
+    <div class="tag" id="tagR">Plush</div>
+  </div>
+
+  <div class="ctl">
+    <div class="grp"><span>App state</span><div class="seg" id="state">
+      <button data-v="idle" aria-pressed="true">Idle</button><button data-v="loading" aria-pressed="false">Loading</button><button data-v="error" aria-pressed="false">Error</button><button data-v="success" aria-pressed="false">Success</button>
+    </div></div>
+    <div class="grp"><span>Right-side material</span><div class="seg" id="mat">
+      <button data-v="plush" aria-pressed="true">Plush</button><button data-v="clay" aria-pressed="false">Clay</button><button data-v="vinyl" aria-pressed="false">Vinyl</button>
+    </div></div>
+    <div class="grp"><span>Palette</span><div class="sws" id="pal"></div></div>
+    <div class="grp"><span>View</span><div class="seg" id="view">
+      <button data-v="both" aria-pressed="true">Side by side</button><button data-v="toon" aria-pressed="false">Toon only</button><button data-v="preset" aria-pressed="false">Preset only</button>
+    </div></div>
+  </div>
+
+  <div class="code"><code id="snippet"></code><button class="copy" id="copy">Copy</button></div>
+
+  <div class="notes">
+    <div><h2>Written in code, no baked clips</h2><ul>
+      <li>Blink every 2–5 s at random, sometimes twice</li>
+      <li>Breathing: the body scales with its volume held constant</li>
+      <li>Squash and stretch on a spring, on click, jump and landing</li>
+      <li>Head and eyes follow the cursor, with damping</li>
+    </ul></div>
+    <div><h2>App states</h2><ul>
+      <li>Loading: looks around, thinking dots, small "o" mouth</li>
+      <li>Error: a shake, droopy eyes, frown, colour drains a little</li>
+      <li>Success: anticipation squash, hop, happy eyes, sparks</li>
+      <li>Hover: happy eyes and a wiggle; click: a boing</li>
+    </ul></div>
+    <div><h2>Materials are presets, not texture maps</h2><ul>
+      <li>Soft toon: three-step shading, flat colour</li>
+      <li>Plush: sheen plus a coded fuzz normal map</li>
+      <li>Clay: matte with soft coded lumps</li>
+      <li>Vinyl: clear-coat gloss</li>
+    </ul></div>
+  </div>
+  <p class="small">Sample: a hand-built test mascot made from primitives in code, not output of the generation pipeline. The component name and props are a sketch, not a shipped API.</p>
+</div></div>
+
+<script src="https://cdn.jsdelivr.net/npm/three@0.149.0/build/three.min.js"></script>
+<script>
+{
+const $=s=>document.querySelector(s);
+const stage=$('#stage');
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+THREE.ColorManagement.legacyMode=false;
+
+const PALS=[
+  {id:'peach',a:'#ff9466',b:'#ffe6cf',bg:'#9cc9c1'},
+  {id:'mint',a:'#7fd3ad',b:'#fbf4df',bg:'#c3b3dc'},
+  {id:'butter',a:'#ffd25e',b:'#ff9a86',bg:'#93abd6'}
+];
+const S={state:'idle',mat:'plush',pal:PALS[0],view:'both'};
+
+const R=new THREE.WebGLRenderer({antialias:true,alpha:true});
+R.setPixelRatio(Math.min(devicePixelRatio,2));
+R.outputEncoding=THREE.sRGBEncoding;
+R.toneMapping=THREE.ACESFilmicToneMapping;R.toneMappingExposure=1.0;
+stage.prepend(R.domElement);
+const scene=new THREE.Scene();
+const cam=new THREE.PerspectiveCamera(28,1,0.1,100);
+let camD=10;
+
+// environment for the physical materials
+const pm=new THREE.PMREMGenerator(R);
+const env=new THREE.Scene();
+env.add(new THREE.Mesh(new THREE.BoxGeometry(20,20,20),new THREE.MeshBasicMaterial({color:new THREE.Color(.45,.43,.42),side:THREE.BackSide})));
+[[0,9,2,8,3],[-9,3,5,4,2.2],[9,4,-3,4,1.6],[0,2,10,6,1.2]].forEach(([x,y,z,s,k])=>{const m=new THREE.Mesh(new THREE.PlaneGeometry(s,s),new THREE.MeshBasicMaterial({color:new THREE.Color(k,k,k),side:THREE.DoubleSide}));m.position.set(x,y,z);m.lookAt(0,0,0);env.add(m)});
+scene.environment=pm.fromScene(env,0.04).texture;
+
+scene.add(new THREE.HemisphereLight(0xffffff,0x9a8578,0.6));
+const key=new THREE.DirectionalLight(0xffffff,1.05);key.position.set(3,6,5);scene.add(key);
+const rim=new THREE.DirectionalLight(0xffffff,0.35);rim.position.set(-4,3,-4);scene.add(rim);
+
+// coded textures
+function heights(n,g,oct,seed){let r=seed;const rnd=()=>(r=(r*16807)%2147483647)/2147483647;const H=new Float32Array(n*n);let amp=1,tot=0;
+  for(let o=0;o<oct;o++){const G=g<<o,grid=new Float32Array(G*G).map(()=>rnd());
+    for(let y=0;y<n;y++)for(let x=0;x<n;x++){const fx=x/n*G,fy=y/n*G,x0=Math.floor(fx),y0=Math.floor(fy),tx=fx-x0,ty=fy-y0,sx=tx*tx*(3-2*tx),sy=ty*ty*(3-2*ty),x1=(x0+1)%G,y1=(y0+1)%G;
+      const a=grid[y0*G+x0],b=grid[y0*G+x1],c=grid[y1*G+x0],d=grid[y1*G+x1];
+      H[y*n+x]+=amp*((a*(1-sx)+b*sx)*(1-sy)+(c*(1-sx)+d*sx)*sy)}
+    tot+=amp;amp*=0.5}
+  for(let i=0;i<H.length;i++)H[i]/=tot;return H}
+function normalTex(H,n,str,rep){const d=new Uint8Array(n*n*4);
+  for(let y=0;y<n;y++)for(let x=0;x<n;x++){const l=H[y*n+(x-1+n)%n],r=H[y*n+(x+1)%n],u=H[((y-1+n)%n)*n+x],w=H[((y+1)%n)*n+x];const nx=(l-r)*str,ny=(u-w)*str,L=Math.hypot(nx,ny,1),i=(y*n+x)*4;
+    d[i]=(nx/L*.5+.5)*255;d[i+1]=(ny/L*.5+.5)*255;d[i+2]=(1/L*.5+.5)*255;d[i+3]=255}
+  const t=new THREE.DataTexture(d,n,n);t.wrapS=t.wrapT=THREE.RepeatWrapping;t.repeat.set(rep,rep);t.magFilter=THREE.LinearFilter;t.minFilter=THREE.LinearMipmapLinearFilter;t.generateMipmaps=true;t.needsUpdate=true;return t}
+const fuzz=normalTex(heights(256,64,2,7),256,4,6);
+const lump=normalTex(heights(256,4,4,11),256,5,2);
+const grad=new THREE.DataTexture(new Uint8Array([120,120,120,255,195,195,195,255,255,255,255,255]),3,1);
+grad.minFilter=grad.magFilter=THREE.NearestFilter;grad.needsUpdate=true;
+
+function mat(kind,hex){const c=new THREE.Color(hex);
+  if(kind==='toon')return new THREE.MeshToonMaterial({color:c.multiplyScalar(.7),gradientMap:grad,toneMapped:false});
+  if(kind==='plush')return new THREE.MeshPhysicalMaterial({color:c,roughness:1,metalness:0,sheen:1,sheenRoughness:.45,sheenColor:c.clone().lerp(new THREE.Color(1,1,1),.55),normalMap:fuzz,normalScale:new THREE.Vector2(.3,.3),envMapIntensity:.6});
+  if(kind==='clay')return new THREE.MeshStandardMaterial({color:c,roughness:.9,metalness:0,normalMap:lump,normalScale:new THREE.Vector2(.45,.45),envMapIntensity:.7});
+  return new THREE.MeshPhysicalMaterial({color:c,roughness:.3,metalness:0,clearcoat:1,clearcoatRoughness:.05,envMapIntensity:1})}
+
+const dark=new THREE.MeshBasicMaterial({color:'#2b1e1a'});
+const white=new THREE.MeshBasicMaterial({color:'#ffffff'});
+const cheekM=new THREE.MeshBasicMaterial({color:'#ff7a8a',transparent:true,opacity:.5,depthWrite:false});
+const shadowTex=(()=>{const c=document.createElement('canvas');c.width=c.height=128;const g=c.getContext('2d'),r=g.createRadialGradient(64,64,0,64,64,64);r.addColorStop(0,'rgba(0,0,0,.35)');r.addColorStop(1,'rgba(0,0,0,0)');g.fillStyle=r;g.fillRect(0,0,128,128);return new THREE.CanvasTexture(c)})();
+const tint=new THREE.Color('#8f9bb0');
+
+function makeMascot(kind){
+  const root=new THREE.Group(),hop=new THREE.Group(),sq=new THREE.Group(),upper=new THREE.Group(),U=new THREE.Group();
+  root.add(hop);hop.add(sq);upper.position.y=.55;sq.add(upper);U.position.y=-.55;upper.add(U);
+  const sph=(r,w=40,h=28)=>new THREE.SphereGeometry(r,w,h);
+  const bg=sph(1,72,56),p=bg.attributes.position;
+  for(let i=0;i<p.count;i++){const y=p.getY(i),k=y<0?1+.12*-y:1-.06*y;p.setX(i,p.getX(i)*k);p.setZ(i,p.getZ(i)*k*.94)}
+  bg.computeVertexNormals();
+  const body=new THREE.Mesh(bg);body.position.y=1;body.scale.set(1,.95,1);U.add(body);
+  const ears=[-1,1].map(s=>{const e=new THREE.Mesh(sph(.3));e.scale.set(.9,1.05,.75);e.position.set(s*.58,1.72,-.05);e.rotation.z=-s*.35;U.add(e);return e});
+  const belly=new THREE.Mesh(sph(1));belly.scale.set(.55,.4,.25);belly.position.set(0,.55,.72);U.add(belly);
+  const feet=[-1,1].map(s=>{const f=new THREE.Mesh(sph(1,24,16));f.scale.set(.26,.14,.3);f.position.set(s*.38,.08,.35);sq.add(f);return f});
+  const eyes=[-1,1].map(s=>{const g=new THREE.Group();g.position.set(s*.32,1.12,.86);g.rotation.y=s*.33;U.add(g);
+    const open=new THREE.Group();g.add(open);
+    const ball=new THREE.Mesh(sph(1,24,16),dark);ball.scale.set(.11,.15,.06);open.add(ball);
+    const sp=new THREE.Mesh(sph(.032,12,8),white);sp.position.set(.03,.055,.06);open.add(sp);
+    const arc=new THREE.Mesh(new THREE.TorusGeometry(.085,.028,10,24,Math.PI),dark);arc.position.set(0,-.03,.04);arc.visible=false;g.add(arc);
+    return{g,open,arc,s}});
+  const mouth=new THREE.Mesh(new THREE.TorusGeometry(.06,.02,10,20,Math.PI),dark);mouth.position.set(0,.97,.93);mouth.rotation.z=Math.PI;U.add(mouth);
+  const mouthO=new THREE.Mesh(sph(1,16,12),dark);mouthO.scale.set(.045,.055,.03);mouthO.position.set(0,.95,.93);mouthO.visible=false;U.add(mouthO);
+  const cheeks=[-1,1].map(s=>{const c=new THREE.Mesh(new THREE.CircleGeometry(.11,24),cheekM);c.position.set(s*.53,.97,.84);c.rotation.y=s*.58;U.add(c);return c});
+  const dots=[0,1,2].map(i=>{const d=new THREE.Mesh(sph(.075,16,12),dark);d.position.set((i-1)*.24,2.3,0);d.scale.setScalar(0);root.add(d);return d});
+  const sparks=Array.from({length:10},()=>{const m=new THREE.Mesh(sph(.06,10,8));m.visible=false;root.add(m);return{m,v:new THREE.Vector3(),life:0}});
+  const shadow=new THREE.Mesh(new THREE.PlaneGeometry(2.4,2.4),new THREE.MeshBasicMaterial({map:shadowTex,transparent:true,depthWrite:false}));shadow.rotation.x=-Math.PI/2;shadow.position.y=.005;root.add(shadow);
+  scene.add(root);
+
+  const M={root,kind,hit:[body,belly,...ears],s:1,sv:0,hy:0,hv:0,jumpAt:0,nextHop:0,nextBlink:1+Math.random()*2,bs:-9,dbl:false,yaw:0,pitch:0,errT:-9,err:0,happyUntil:0,hover:false,matA:null,matB:null,baseA:new THREE.Color(),vis:1};
+  M.setLook=(k,pal)=>{M.kind=k;[M.matA,M.matB].forEach(m=>m&&m.dispose());M.matA=mat(k,pal.a);M.matB=mat(k,pal.b);M.baseA.copy(M.matA.color);
+    body.material=M.matA;ears.forEach(e=>e.material=M.matA);belly.material=M.matB;feet.forEach(f=>f.material=M.matB);sparks.forEach(s=>s.m.material=M.matB)};
+  M.boing=a=>{M.sv-=a};
+  M.jump=t=>{if(RM){M.boing(3);return}M.sv-=3.5;M.jumpAt=t+.13};
+  M.update=(t,dt,ctx)=>{
+    const st=S.state,ease=k=>1-Math.exp(-dt*k);
+    // spring squash
+    let tgt=1+(RM?.006:.022)*Math.sin(t*2.2+M.root.position.x);
+    if(st==='loading')tgt=1+(RM?.01:.035)*Math.sin(t*5);
+    M.sv+=(-170*(M.s-tgt)-11*M.sv)*dt;M.s+=M.sv*dt;
+    const s=Math.max(.6,Math.min(1.4,M.s));sq.scale.set(1/Math.sqrt(s),s,1/Math.sqrt(s));
+    // hop
+    if(M.jumpAt&&t>=M.jumpAt){M.jumpAt=0;M.hv=4.4;M.sv+=4;sparks.forEach(p=>{p.m.visible=true;p.life=1;p.m.position.set(0,1.4,0);const a=Math.random()*Math.PI*2;p.v.set(Math.cos(a)*(1.5+Math.random()*1.5),2.5+Math.random()*2,Math.sin(a)*.8)})}
+    if(st==='success'&&t>M.nextHop){M.nextHop=t+2.4;M.jump(t)}
+    M.hv-=15*dt;M.hy+=M.hv*dt;if(M.hy<=0){if(M.hv<-1.5)M.sv-=-M.hv*.9;M.hy=0;M.hv=0}
+    hop.position.y=M.hy;shadow.scale.setScalar(1/(1+M.hy*.6));shadow.material.opacity=1/(1+M.hy);
+    sparks.forEach(p=>{if(p.life<=0)return;p.life-=dt*1.2;p.v.y-=6*dt;p.m.position.addScaledVector(p.v,dt);p.m.scale.setScalar(Math.max(0,p.life));if(p.life<=0)p.m.visible=false});
+    // gaze
+    let ty=0,tp=0,roll=0;
+    if(st==='loading'){ty=.45*Math.sin(t*1.6);tp=-.18}
+    else if(ctx.active){const v=new THREE.Vector3(M.root.position.x,1.15,0).project(cam);ty=Math.max(-.6,Math.min(.6,(ctx.x-v.x)*.9));tp=Math.max(-.35,Math.min(.35,-(ctx.y-v.y)*.6))}
+    if(st==='error'){tp+=.18;if(!RM)roll=.12*Math.sin(t*38)*Math.exp(-(t-M.errT)*3.5)}
+    if(M.hover&&st!=='error'&&!RM)roll+=.05*Math.sin(t*9);
+    M.yaw+=(ty-M.yaw)*ease(6);M.pitch+=(tp-M.pitch)*ease(6);
+    upper.rotation.set(M.pitch*.6,M.yaw,roll);
+    // expression
+    const happy=st==='success'||M.hover||t<M.happyUntil;
+    M.err+=((st==='error'?1:0)-M.err)*ease(4);
+    M.matA.color.copy(M.baseA).lerp(tint,M.err*.45);
+    if(!happy&&t>M.nextBlink){M.bs=t;if(!M.dbl&&Math.random()<.25){M.dbl=true;M.nextBlink=t+.3}else{M.dbl=false;M.nextBlink=t+2+Math.random()*3}}
+    const bp=(t-M.bs)/.16,blink=bp>=0&&bp<1?Math.max(.08,1-Math.sin(Math.PI*bp)):1;
+    const droop=1-M.err*.3;
+    eyes.forEach(e=>{e.open.visible=!happy;e.arc.visible=happy;e.open.scale.y=blink*droop;e.g.rotation.z=-e.s*M.err*.35;e.g.position.x=e.s*.32+M.yaw*.03});
+    mouth.visible=st!=='loading';mouthO.visible=st==='loading';
+    mouth.rotation.z=M.err>.5?0:Math.PI;mouth.position.y=M.err>.5?.95:.97;
+    cheeks.forEach(c=>c.scale.setScalar(happy?1.25:1));
+    dots.forEach((d,i)=>{const on=st==='loading'?1:0,k=d.scale.x+(on*.999-d.scale.x)*ease(8);d.scale.setScalar(k);d.position.y=2.3+(RM?0:.1*Math.max(0,Math.sin(t*6-i*.9)))})};
+  return M}
+
+const L=makeMascot('toon'),Rm=makeMascot('plush');
+L.root.position.x=-1.6;Rm.root.position.x=1.6;
+{const q=new URLSearchParams(location.search);if(q.get('mat'))S.mat=q.get('mat');if(q.get('state'))S.state=q.get('state');if(q.get('pal'))S.pal=PALS[+q.get('pal')]||PALS[0]}
+const all=[L,Rm];
+function applyLook(){L.setLook('toon',S.pal);Rm.setLook(S.mat,S.pal);stage.style.background=S.pal.bg;
+  $('#tagR').textContent=S.mat[0].toUpperCase()+S.mat.slice(1);
+  $('#snippet').textContent=`<Mascot name="mochi" material="${S.view==='toon'?'toon':S.mat}" palette="${S.pal.id}" state="${S.state}" lookAt="cursor" />`}
+
+// controls
+function seg(id,key,fn){const el=$(id);el.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;S[key]=b.dataset.v;el.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));fn&&fn();applyLook()})}
+seg('#state','state',()=>{const t=clock.getElapsedTime();if(S.state==='error')all.forEach(m=>m.errT=t);if(S.state==='success')all.forEach(m=>{m.nextHop=t+2.4;m.jump(t)})});
+seg('#mat','mat');seg('#view','view');
+$('#pal').innerHTML=PALS.map((p,i)=>`<button class="sw" data-i="${i}" aria-pressed="${i===0}" aria-label="${p.id} palette"><i style="background:${p.a}"></i><i style="background:${p.bg}"></i></button>`).join('');
+$('#pal').addEventListener('click',e=>{const b=e.target.closest('.sw');if(!b)return;S.pal=PALS[+b.dataset.i];$('#pal').querySelectorAll('.sw').forEach(x=>x.setAttribute('aria-pressed',x===b));applyLook()});
+$('#copy').addEventListener('click',async()=>{try{await navigator.clipboard.writeText($('#snippet').textContent);$('#copy').textContent='Copied'}catch(_){$('#copy').textContent='Select it'}setTimeout(()=>$('#copy').textContent='Copy',1400)});
+
+// pointer
+const ctx={x:0,y:0,active:false},ray=new THREE.Raycaster(),ndc=new THREE.Vector2();
+function setPtr(e){const r=stage.getBoundingClientRect();ctx.x=(e.clientX-r.left)/r.width*2-1;ctx.y=-((e.clientY-r.top)/r.height)*2+1;ctx.active=true}
+function hitTest(){ndc.set(ctx.x,ctx.y);ray.setFromCamera(ndc,cam);let hit=null;all.forEach(m=>{if(!m.root.visible)return;if(ray.intersectObjects(m.hit,false).length)hit=m});return hit}
+stage.addEventListener('pointermove',setPtr);
+stage.addEventListener('pointerleave',()=>{ctx.active=false;all.forEach(m=>m.hover=false);stage.style.cursor='default'});
+stage.addEventListener('pointerdown',e=>{setPtr(e);const m=hitTest();if(m){m.boing(4);m.happyUntil=clock.getElapsedTime()+.9}});
+
+// layout
+function size(){const w=stage.clientWidth,h=stage.clientHeight;R.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix()}
+const ro=new ResizeObserver(size);ro.observe(stage);size();
+
+const clock=new THREE.Clock();
+applyLook();
+function frame(){
+  const dt=Math.min(clock.getDelta(),.05),t=clock.getElapsedTime();
+  const both=S.view==='both',tx=1.6;
+  L.root.visible=S.view!=='preset';Rm.root.visible=S.view!=='toon';
+  L.root.position.x+=((both?-tx:0)-L.root.position.x)*Math.min(1,dt*6);
+  Rm.root.position.x+=((both?tx:0)-Rm.root.position.x)*Math.min(1,dt*6);
+  const W=both?7:3.6,H=3.3,tn=Math.tan(THREE.MathUtils.degToRad(cam.fov/2));
+  const want=Math.max(W/(2*tn*cam.aspect),H/(2*tn));camD+=(want-camD)*Math.min(1,dt*5);
+  cam.position.set(0,1.55,camD);cam.lookAt(0,1.12,0);
+  const hit=ctx.active?hitTest():null;all.forEach(m=>m.hover=m===hit);stage.style.cursor=hit?'pointer':'default';
+  all.forEach(m=>{if(m.root.visible)m.update(t,dt,ctx)});
+  R.render(scene,cam);
+  const r=stage.clientWidth;[[L,'#tagL'],[Rm,'#tagR']].forEach(([m,id])=>{const el=$(id);el.style.opacity=m.root.visible?1:0;const v=new THREE.Vector3(m.root.position.x,0,0).project(cam);el.style.left=((v.x+1)/2*r)+'px'});
+  requestAnimationFrame(frame)}
+requestAnimationFrame(frame);
+}
+</script>
+</body>
+</html>

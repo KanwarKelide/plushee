@@ -1,0 +1,53 @@
+{
+  "name": "plushee",
+  "version": "0.1.0",
+  "description": "Cute 3D mascots that react to your app: loading, error, success, your cursor. All motion in code.",
+  "keywords": ["mascot", "3d", "threejs", "three", "react", "animation", "glb", "character"],
+  "homepage": "https://kanwarkelide.github.io/plushee/",
+  "repository": { "type": "git", "url": "git+https://github.com/KanwarKelide/plushee.git", "directory": "packages/plushee" },
+  "bugs": "https://github.com/KanwarKelide/plushee/issues",
+  "engines": { "node": ">=18.17" },
+  "license": "MIT",
+  "type": "module",
+  "sideEffects": false,
+  "files": ["dist", "bin"],
+  "bin": { "plushee": "./bin/plushee.mjs" },
+  "exports": {
+    ".": { "types": "./dist/index.d.ts", "import": "./dist/index.js", "default": "./dist/index.js" },
+    "./react": { "types": "./dist/react.d.ts", "import": "./dist/react.js", "default": "./dist/react.js" },
+    "./validate": { "types": "./dist/validate.d.ts", "import": "./dist/validate.js", "default": "./dist/validate.js" },
+    "./cli": { "types": "./dist/cli.d.ts", "import": "./dist/cli.js", "default": "./dist/cli.js" },
+    "./package.json": "./package.json"
+  },
+  "plushee": { "templatesBase": "https://github.com/KanwarKelide/plushee/releases/download/templates-v1" },
+  "scripts": {
+    "prebuild": "node -e \"require('fs').rmSync('dist',{recursive:true,force:true})\"",
+    "build": "tsup",
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit",
+    "size": "node scripts/size.mjs react.js && node scripts/size.mjs index.js",
+    "prepublishOnly": "pnpm build"
+  },
+  "peerDependencies": {
+    "@types/three": ">=0.170 <0.200",
+    "react": ">=18",
+    "three": ">=0.170 <0.200"
+  },
+  "peerDependenciesMeta": { "react": { "optional": true }, "@types/three": { "optional": true } },
+  "dependencies": {
+    "@gltf-transform/core": "^4.5.1"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.0",
+    "@types/react": "^19.0.0",
+    "@types/react-dom": "^19.0.0",
+    "@types/three": "^0.187.0",
+    "jsdom": "^26.1.0",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0",
+    "three": "^0.187.0",
+    "tsup": "^8.3.0",
+    "typescript": "^5.7.0",
+    "vitest": "^2.1.0"
+  }
+}

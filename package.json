@@ -1,0 +1,10 @@
+{
+  "name": "plushee-monorepo",
+  "private": true,
+  "packageManager": "pnpm@11.1.1",
+  "scripts": {
+    "test": "pnpm -r test && node --test scripts/test/*.test.mjs",
+    "build": "pnpm -r build",
+    "typecheck": "pnpm -r typecheck"
+  }
+}

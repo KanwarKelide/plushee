@@ -1,0 +1,18 @@
+{
+  "version": 1,
+  "seeds": [1, 2, 3],
+  "templates": [
+    {"name": "blob", "subject": "round blob creature", "prompt_colours": ["soft orange", "cream white"], "palette": {"a": "#ff9466", "b": "#ffe6cf"}, "tags": ["blob", "simple", "friendly", "orange", "default"], "description": "A round, friendly blob with a cream belly. The most neutral pick: works for any app."},
+    {"name": "ghost", "subject": "little ghost", "prompt_colours": ["soft lavender", "white"], "palette": {"a": "#b9a7f2", "b": "#f6f3ff"}, "tags": ["ghost", "spooky", "cute", "purple", "night"], "description": "A soft lavender ghost. Good for empty states, dark modes and playful 404 pages."},
+    {"name": "cat", "subject": "chibi cat with round ears", "prompt_colours": ["ginger orange", "cream white"], "palette": {"a": "#f4a259", "b": "#fff1dc"}, "tags": ["cat", "animal", "pet", "orange", "cozy"], "description": "A ginger chibi cat with a cream face. Pets, social and cozy consumer apps."},
+    {"name": "bear", "subject": "chibi bear with round ears", "prompt_colours": ["honey brown", "beige"], "palette": {"a": "#c8875a", "b": "#f3dcc0"}, "tags": ["bear", "animal", "warm", "brown", "finance"], "description": "A honey-brown bear with a beige muzzle. Warm and trustworthy: finance, health, kids."},
+    {"name": "bunny", "subject": "bunny with two rounded ears", "prompt_colours": ["soft pink", "white"], "palette": {"a": "#f7b2c4", "b": "#fff5f7"}, "tags": ["bunny", "rabbit", "animal", "pink", "soft"], "description": "A pink bunny with tall rounded ears. Gentle onboarding, wellness and journaling apps."},
+    {"name": "penguin", "subject": "chubby penguin", "prompt_colours": ["navy blue", "white"], "palette": {"a": "#3d4f7d", "b": "#f4f6fb"}, "tags": ["penguin", "bird", "cold", "blue", "dark"], "description": "A chubby navy penguin with a white face and belly. Winter, cold-storage and calm apps."},
+    {"name": "otter", "subject": "baby otter", "prompt_colours": ["warm brown", "cream"], "palette": {"a": "#a8714f", "b": "#f2dcc2"}, "tags": ["otter", "animal", "water", "brown", "playful"], "description": "A baby otter with a cream face. Playful: chat, messaging and community apps."},
+    {"name": "robot", "subject": "small round robot with a rounded antenna ball", "prompt_colours": ["teal", "light grey"], "palette": {"a": "#4fb3a9", "b": "#e7eef0"}, "tags": ["robot", "tech", "ai", "assistant", "teal"], "description": "A round teal robot with an antenna ball. AI assistants, dev tools and automation."},
+    {"name": "cloud", "subject": "smiling cloud creature", "prompt_colours": ["sky blue", "white"], "palette": {"a": "#8ec5ff", "b": "#f7fbff"}, "tags": ["cloud", "weather", "sky", "blue", "sync"], "description": "A puffy sky-blue cloud. Storage, sync, weather and anything that uploads."},
+    {"name": "frog", "subject": "little frog", "prompt_colours": ["leaf green", "pale yellow"], "palette": {"a": "#7ccf6b", "b": "#f4f7c9"}, "tags": ["frog", "animal", "green", "nature", "fun"], "description": "A little green frog with a pale belly. Habits, games, nature and growth apps."},
+    {"name": "chick", "subject": "round baby chick", "prompt_colours": ["sunny yellow", "soft orange"], "palette": {"a": "#ffd23f", "b": "#ff9f45"}, "tags": ["chick", "bird", "yellow", "new", "beginner"], "description": "A sunny yellow chick with orange beak and feet. Beginners, learning and first-run screens."},
+    {"name": "dino", "subject": "chubby baby dinosaur with rounded spikes", "prompt_colours": ["mint green", "cream"], "palette": {"a": "#7fd8b3", "b": "#fff4d6"}, "tags": ["dino", "dinosaur", "green", "kids", "playful"], "description": "A chubby mint baby dinosaur. Kids, games and offline or error screens."}
+  ]
+}

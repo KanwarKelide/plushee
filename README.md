@@ -1,5 +1,10 @@
 # plushee
 
+[![npm](https://img.shields.io/npm/v/plushee?color=ff9466)](https://www.npmjs.com/package/plushee)
+[![CI](https://github.com/KanwarKelide/plushee/actions/workflows/ci.yml/badge.svg)](https://github.com/KanwarKelide/plushee/actions/workflows/ci.yml)
+[![gzip size](https://img.shields.io/badge/plushee%2Freact-11.1%20KB%20gzip-blue)](#size-and-runtime)
+[![MIT licence](https://img.shields.io/badge/licence-MIT-green)](LICENSE)
+
 ![Three plushee mascots going idle, loading, error, success](docs/hero.gif)
 
 Cute 3D mascots for React that react to your app: loading, error, success, your cursor. All motion is code: blinking, breathing, squash and stretch, looking at the pointer. Free, MIT, no API key.
@@ -100,6 +105,10 @@ Custom generation from your own prompt is planned. Until then, the skill picks t
 | `pipeline`, `notebooks/kaggle` | the generation pipeline |
 
 Develop: `pnpm install && pnpm test`. Pipeline: `cd pipeline && uv run pytest`.
+
+## Contributing
+
+Issues and pull requests are welcome. Read [CONTRIBUTING.md](CONTRIBUTING.md) for setup and conventions, and the [Code of Conduct](CODE_OF_CONDUCT.md). Report security problems privately: [SECURITY.md](SECURITY.md). Changes are listed in [CHANGELOG.md](CHANGELOG.md).
 
 ## Licence
 

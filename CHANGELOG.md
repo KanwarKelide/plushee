@@ -6,6 +6,16 @@ Template mascots are versioned separately as GitHub releases (`templates-v1`, ..
 
 ## [Unreleased]
 
+## [0.2.0] - 2026-12-18
+
+### Added
+
+- 13 new template mascots in the `templates-v2` release (25 in all): butter-chicken, coconut, cooker, elephant, kulhad, mango and peacock from India, plus bodybuilder, butterfly, chonk, coffee, girl and sloth.
+
+### Changed
+
+- `plushee add` and `plushee list` now read from the `templates-v2` release. `templates-v1` stays as it was.
+
 ## [0.1.0] - 2026-12-16
 
 First public release.
@@ -22,5 +32,6 @@ First public release.
 - 12 template mascots in the `templates-v1` release.
 - Agent skill: `npx skills add KanwarKelide/plushee`.
 
-[Unreleased]: https://github.com/KanwarKelide/plushee/compare/v0.1.0...HEAD
+[Unreleased]: https://github.com/KanwarKelide/plushee/compare/v0.2.0...HEAD
+[0.2.0]: https://github.com/KanwarKelide/plushee/compare/v0.1.0...v0.2.0
 [0.1.0]: https://github.com/KanwarKelide/plushee/releases/tag/v0.1.0

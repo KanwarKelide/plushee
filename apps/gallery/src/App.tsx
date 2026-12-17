@@ -83,7 +83,7 @@ export function App() {
       </section>
 
       <footer>
-        <p>The 12 templates were generated with FLUX.2 klein and TripoSG on free Kaggle GPUs, then hand-picked. Motion, face and materials are code in the npm package. <a href={`${REPO}/blob/main/LICENSES.md`}>Licences</a>.</p>
+        <p>The 25 templates were generated with FLUX.2 klein and TripoSG on free Kaggle GPUs, then hand-picked. Motion, face and materials are code in the npm package. <a href={`${REPO}/blob/main/LICENSES.md`}>Licences</a>.</p>
       </footer>
     </main>
   );

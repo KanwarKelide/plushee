@@ -13,4 +13,4 @@ import { Mascot } from 'plushee/react';
 <Mascot name="otter" state={isLoading ? 'loading' : error ? 'error' : 'idle'} />
 ```
 
-`npx plushee list` shows the 12 templates. Gallery, docs and the agent skill: https://github.com/KanwarKelide/plushee
+`npx plushee list` shows the 25 templates. Gallery, docs and the agent skill: https://github.com/KanwarKelide/plushee

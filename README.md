@@ -90,7 +90,7 @@ Hover and click reactions are built in. Reduced motion is respected: no entrance
 
 ## How the templates were made
 
-A prompt goes to FLUX.2 klein (image), TripoSG turns the image into a mesh, and a Python pipeline cleans it, finds the eyes, assigns two colour regions and writes a GLB that follows a small contract (`extras.plushee` on the `body` node). The 12 templates took about 73 minutes on free Kaggle T4 GPUs and were hand-picked from 33 candidates. Faces, motion and materials are not in the file: they are code in the package, so every mascot gets the same expressions.
+A prompt goes to FLUX.2 klein (image), TripoSG turns the image into a mesh, and a Python pipeline cleans it, finds the eyes, assigns two colour regions and writes a GLB that follows a small contract (`extras.plushee` on the `body` node). The first 12 templates took about 73 minutes on free Kaggle T4 GPUs and were hand-picked from 33 candidates; the 13 added in 0.2.0 took about 132 minutes over two runs and were picked from 52. Faces, motion and materials are not in the file: they are code in the package, so every mascot gets the same expressions.
 
 Custom generation from your own prompt is planned. Until then, the skill picks the closest template and recolours it.
 
@@ -100,7 +100,7 @@ Custom generation from your own prompt is planned. Until then, the skill picks t
 |---|---|
 | `packages/plushee` | npm package: React component, engine, CLI (`list`, `add`, `validate`) |
 | `skills/plushee` | the agent skill |
-| `templates` | the 12 GLBs and `index.json` (also a GitHub release, `templates-v1`) |
+| `templates` | the 25 GLBs and `index.json` (also GitHub releases: `templates-v1` has 12, `templates-v2` all 25) |
 | `apps/gallery` | the gallery page |
 | `pipeline`, `notebooks/kaggle` | the generation pipeline |
 

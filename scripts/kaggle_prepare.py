@@ -4,7 +4,7 @@ Gets the Kaggle username from KAGGLE_USERNAME, else ~/.kaggle/kaggle.json, else 
 Kaggle CLI (`kaggle config view`, which resolves it from an API token in
 ~/.kaggle/access_token). Never reads or copies a key or token.
 Usage: uv run --project pipeline python scripts/kaggle_prepare.py [--kernel spike|batch|check]
-       [--only name,name]
+       [--only name,name] [--tag b]
 """
 
 from __future__ import annotations
@@ -38,10 +38,13 @@ def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--kernel", choices=["spike", "batch", "check"], default="spike")
     ap.add_argument("--only", help="comma-separated template names: bundle only these")
+    ap.add_argument("--tag", help="separate dataset + kernel (live-mascot-*-<tag>) so a second "
+                    "run does not cancel one already running; kernel copied under dist/")
     args = ap.parse_args()
     kernel_name = args.kernel
+    sfx = f"-{args.tag}" if args.tag else ""
     user = kaggle_username()
-    ds = ROOT / "dist" / "kaggle-pipeline"
+    ds = ROOT / "dist" / f"kaggle-pipeline{sfx}"
     if ds.exists():
         shutil.rmtree(ds)
     shutil.copytree(ROOT / "pipeline" / "src", ds / "src",
@@ -60,14 +63,20 @@ def main() -> None:
             shutil.copy(ROOT / "spike-out2" / "out" / "prep" / "klein" / f"{i}_1.png", ds / "check")
             shutil.copy(ROOT / "spike-out2" / "out" / "mesh" / "klein" / f"{i}.glb", ds / "check")
     (ds / "dataset-metadata.json").write_text(json.dumps({
-        "title": "live-mascot-pipeline",
-        "id": f"{user}/live-mascot-pipeline",
+        "title": f"live-mascot-pipeline{sfx}",
+        "id": f"{user}/live-mascot-pipeline{sfx}",
         "licenses": [{"name": "other"}],
     }, indent=2))
     kernel = ROOT / "notebooks" / "kaggle" / kernel_name
+    if args.tag:
+        copy = ROOT / "dist" / f"kaggle-{kernel_name}{sfx}"
+        if copy.exists():
+            shutil.rmtree(copy)
+        shutil.copytree(kernel, copy)
+        kernel = copy
     (kernel / "kernel-metadata.json").write_text(json.dumps({
-        "id": f"{user}/live-mascot-{kernel_name}",
-        "title": f"live-mascot-{kernel_name}",
+        "id": f"{user}/live-mascot-{kernel_name}{sfx}",
+        "title": f"live-mascot-{kernel_name}{sfx}",
         "code_file": f"{kernel_name}.py",
         "language": "python",
         "kernel_type": "script",
@@ -75,11 +84,11 @@ def main() -> None:
         "enable_gpu": True,
         "enable_internet": True,
         "machine_shape": "NvidiaTeslaT4",
-        "dataset_sources": [f"{user}/live-mascot-pipeline"],
+        "dataset_sources": [f"{user}/live-mascot-pipeline{sfx}"],
         "competition_sources": [],
         "kernel_sources": [],
     }, indent=2))
-    print(f"dataset at {ds}\nkernel metadata for {user}/live-mascot-{kernel_name}")
+    print(f"dataset at {ds}\nkernel at {kernel} for {user}/live-mascot-{kernel_name}{sfx}")
 
 
 if __name__ == "__main__":

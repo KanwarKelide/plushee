@@ -9,9 +9,13 @@ REPO = Path(__file__).resolve().parents[2]
 
 
 def test_shipped_catalogue_is_valid():
+    # The catalogue is batch input, so it may list subjects that never shipped (e.g. a failed
+    # run kept for a re-run). Names must be unique and every shipped template must be in it.
     cat = T.load_catalogue(REPO / "templates" / "catalogue.json")
-    assert len(cat.templates) == 12
-    assert len({t.name for t in cat.templates}) == 12
+    names = [t.name for t in cat.templates]
+    assert len(names) == len(set(names))
+    index = json.loads((REPO / "templates" / "index.json").read_text(encoding="utf-8"))
+    assert {t["name"] for t in index["templates"]} <= set(names)
 
 
 def test_pick_finalises_and_writes_index(tmp_path, monkeypatch):

@@ -1,6 +1,6 @@
 {
   "name": "plushee",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Cute 3D mascots that react to your app: loading, error, success, your cursor. All motion in code.",
   "keywords": ["mascot", "3d", "threejs", "three", "react", "animation", "glb", "character"],
   "homepage": "https://kanwarkelide.github.io/plushee/",
@@ -19,7 +19,7 @@
     "./cli": { "types": "./dist/cli.d.ts", "import": "./dist/cli.js", "default": "./dist/cli.js" },
     "./package.json": "./package.json"
   },
-  "plushee": { "templatesBase": "https://github.com/KanwarKelide/plushee/releases/download/templates-v1" },
+  "plushee": { "templatesBase": "https://github.com/KanwarKelide/plushee/releases/download/templates-v2" },
   "scripts": {
     "prebuild": "node -e \"require('fs').rmSync('dist',{recursive:true,force:true})\"",
     "build": "tsup",

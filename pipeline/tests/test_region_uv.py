@@ -1,7 +1,7 @@
 import numpy as np
 import trimesh
 
-from live_mascot_pipeline.region_uv import cylindrical_uv, vertex_regions
+from live_mascot_pipeline.region_uv import _drop_specks, cylindrical_uv, vertex_regions
 
 
 def _sphere() -> trimesh.Trimesh:
@@ -136,3 +136,26 @@ def test_wrap_leaves_a_hanging_scarf_tail_on_the_front():
     back = m.vertex_normals[:, 2] < -0.3
     assert reg[back & (np.abs(m.vertices[:, 1] - 1.3) < 0.05)].min() == 1.0
     assert reg[back & (np.abs(m.vertices[:, 1] - 0.8) < 0.2)].max() == 0.0
+
+
+def test_wrap_cleans_flecks_but_keeps_buttons():
+    m = _sphere()
+    labels = np.zeros((400, 400), np.int8)
+    labels[100:104, 100:300] = 1  # a crease line
+    labels[200:240, 180:220] = 1  # a button, 1% of the box
+    reg = vertex_regions(m, labels, (0, 0, 400, 400), wrap=True)
+    v, front = m.vertices, m.vertex_normals[:, 2] > 0.3
+    assert reg[front & (v[:, 1] > 1.3)].max() == 0.0
+    assert reg[front & (np.hypot(v[:, 0], v[:, 1] - 0.9) < 0.07)].min() == 1.0
+
+
+def test_wrap_keeps_a_small_hand_beyond_its_cuff():
+    labels = np.full((400, 400), -1, np.int8)
+    labels[100:300, 100:300] = 0
+    labels[180:230, 60:100] = 1  # cuff
+    labels[180:230, 45:60] = 0  # hand: small, but on the outline
+    labels[110:170, 140:260] = 1
+    labels[135:145, 180:210] = 0  # crease inside colour b
+    out = _drop_specks(labels, (45, 100, 255, 200))
+    assert (out[185:225, 46:56] == 0).all()
+    assert (out[135:145, 180:210] == 1).all()

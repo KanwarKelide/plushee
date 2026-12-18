@@ -31,12 +31,26 @@ def _drop_rim(
 
 
 def _drop_specks(labels: np.ndarray, bbox: tuple[int, int, int, int]) -> np.ndarray:
-    """Relabel patches under 0.1% of the subject's box (a red fleck on a white brow)."""
-    out = labels.copy()
+    """Smooth away lines under ~2% of the subject's width, then relabel small patches.
+
+    Blush and crease shading on a pale face otherwise reads as flecks of the other colour. The
+    limit is 0.4% of the subject's box, or 1.5% for body colour fully inside colour b (a brow).
+    A patch on the outline is a real part: a gingerbread hand beyond its icing cuff.
+    """
+    near = ndimage.distance_transform_edt(labels < 0, return_distances=False, return_indices=True)
+    k = max(3, int(0.04 * bbox[2]) | 1)
+    smooth = cv2.medianBlur(labels[near[0], near[1]].astype(np.uint8), k)
+    out = np.where(labels >= 0, smooth, labels).astype(labels.dtype)
+    box = bbox[2] * bbox[3]
+    # Reach past the lit fringe (see _drop_rim), which can ring a hand in colour b.
+    reach = 2 * max(4, int(np.ceil(0.03 * bbox[2]))) + 1
+    rim = cv2.dilate((labels < 0).astype(np.uint8), np.ones((reach, reach), np.uint8)) > 0
     for value in (0, 1):
         _, parts, stats, _ = cv2.connectedComponentsWithStats(
-            (labels == value).astype(np.uint8), connectivity=4)
-        small = stats[:, cv2.CC_STAT_AREA] < 0.001 * bbox[2] * bbox[3]
+            (out == value).astype(np.uint8), connectivity=4)
+        limit = np.full(len(stats), 0.015 if value == 0 else 0.004)
+        limit[np.unique(parts[rim])] = 0.004
+        small = stats[:, cv2.CC_STAT_AREA] < limit * box
         small[0] = False
         out[small[parts]] = 1 - value
     return out

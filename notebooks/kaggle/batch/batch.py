@@ -127,7 +127,8 @@ for key, (entry, p) in preps.items():
         raw.export(f"{OUT}/raw/{key}.glb")
         R["shape"].append({"key": key, "s": secs, "faces_raw_saved": int(len(raw.faces)),
                            "peak_vram_gb": round(torch.cuda.max_memory_allocated() / 1e9, 2)})
-        out = assemble(p, raw, name=entry.name, palette=entry.palette)
+        out = assemble(p, raw, name=entry.name, palette=entry.palette,
+                       wrap=entry.accessories)
         with open(f"{OUT}/glb/{key}.glb", "wb") as f:
             f.write(out.glb)
         R["assemble"].append({"key": key, **out.report})

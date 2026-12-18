@@ -109,3 +109,30 @@ def test_cream_cap_touching_the_outline_is_kept():
     assert top.any() and reg[top].mean() > 0.9
     low = (m.vertices[:, 1] < 1.0) & (m.vertex_normals[:, 2] > 0.3)
     assert reg[low].max() == 0.0
+
+
+def test_wrap_takes_a_hat_round_the_back_but_not_a_belly():
+    m = _sphere()
+    labels = np.zeros((100, 100), np.int8)
+    labels[:25] = 1  # hat: reaches both sides
+    labels[50:80, 35:65] = 1  # belly: surrounded by body
+    back = m.vertex_normals[:, 2] < -0.3
+    hat, belly = m.vertices[:, 1] > 1.6, np.abs(m.vertices[:, 1] - 0.7) < 0.2
+    plain = vertex_regions(m, labels, (0, 0, 100, 100))
+    wrapped = vertex_regions(m, labels, (0, 0, 100, 100), wrap=True)
+    assert plain[back].max() == 0.0
+    assert wrapped[back & hat].min() == 1.0
+    assert wrapped[back & belly].max() == 0.0
+    front = m.vertex_normals[:, 2] >= 0.0
+    assert np.array_equal(plain[front], wrapped[front])
+
+
+def test_wrap_leaves_a_hanging_scarf_tail_on_the_front():
+    m = _sphere()
+    labels = np.zeros((100, 100), np.int8)
+    labels[30:40] = 1
+    labels[40:75, 45:60] = 1  # tail, joined to the scarf
+    reg = vertex_regions(m, labels, (0, 0, 100, 100), wrap=True)
+    back = m.vertex_normals[:, 2] < -0.3
+    assert reg[back & (np.abs(m.vertices[:, 1] - 1.3) < 0.05)].min() == 1.0
+    assert reg[back & (np.abs(m.vertices[:, 1] - 0.8) < 0.2)].max() == 0.0

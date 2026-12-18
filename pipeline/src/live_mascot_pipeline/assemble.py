@@ -55,6 +55,7 @@ def assemble(
     palette: Palette | None = None,
     max_faces: int = 20_000,
     front: str = "+z",
+    wrap: bool = False,
 ) -> Assembled:
     mesh = clean_mesh(raw_mesh, max_faces=max_faces, front=front)
     labels = prep.labels
@@ -62,7 +63,7 @@ def assemble(
         # Swap in the image, before projection: vertex_regions paints back and hidden faces 0,
         # which must mean the designed body colour, not the larger front cluster.
         labels = np.where(labels >= 0, 1 - labels, labels).astype(labels.dtype)
-    regions = vertex_regions(mesh, labels, prep.bbox)
+    regions = vertex_regions(mesh, labels, prep.bbox, wrap=wrap)
     height = float(mesh.bounds[1, 1] - mesh.bounds[0, 1])
     uv, faces, src = cylindrical_uv(mesh.vertices, mesh.faces, height)
     eyes, mouth, cheeks = face_anchors(mesh, prep.eyes, prep.bbox)

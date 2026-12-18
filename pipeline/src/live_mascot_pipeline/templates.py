@@ -21,7 +21,7 @@ class CatalogueEntry(BaseModel):
     subject: str
     prompt_colours: tuple[str, str]
     palette: Palette
-    accessories: bool = False  # the subject wears something: drop "no accessories"
+    accessories: bool = False  # wears something: keep it, and paint it all the way round
     matte: Matte = "flood"  # "backdrop" for white, pale blue or navy paint (see backdrop.py)
     tags: list[str] = Field(min_length=1)
     description: str

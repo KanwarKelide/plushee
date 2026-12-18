@@ -1,4 +1,4 @@
-export const VERSION = '0.2.0';
+export const VERSION = '0.3.0';
 export { MascotEngine } from './render/engine';
 export type { EngineOptions, RendererLike } from './render/engine';
 export { createMotion } from './motion/motion';

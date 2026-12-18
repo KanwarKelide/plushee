@@ -3,6 +3,7 @@
   "templates": [
     {
       "name": "bear",
+      "category": "animals",
       "file": "bear.glb",
       "description": "A honey-brown bear with a beige muzzle. Warm and trustworthy: finance, health, kids.",
       "tags": [
@@ -23,6 +24,7 @@
     },
     {
       "name": "blob",
+      "category": "characters",
       "file": "blob.glb",
       "description": "A round, friendly blob with a cream belly. The most neutral pick: works for any app.",
       "tags": [
@@ -43,6 +45,7 @@
     },
     {
       "name": "bodybuilder",
+      "category": "people",
       "file": "bodybuilder.glb",
       "description": "A little bodybuilder flexing. Gym, fitness, streaks and personal bests.",
       "tags": [
@@ -63,6 +66,7 @@
     },
     {
       "name": "bunny",
+      "category": "animals",
       "file": "bunny.glb",
       "description": "A pink bunny with tall rounded ears. Gentle onboarding, wellness and journaling apps.",
       "tags": [
@@ -83,6 +87,7 @@
     },
     {
       "name": "butter-chicken",
+      "category": "food",
       "file": "butter-chicken.glb",
       "description": "A copper handi of butter chicken. Rich and comforting: food, delivery and dinner apps.",
       "tags": [
@@ -103,6 +108,7 @@
     },
     {
       "name": "butterfly",
+      "category": "animals",
       "file": "butterfly.glb",
       "description": "A round butterfly. Change, growth, updates and creative apps.",
       "tags": [
@@ -123,6 +129,7 @@
     },
     {
       "name": "cat",
+      "category": "animals",
       "file": "cat.glb",
       "description": "A ginger chibi cat with a cream face. Pets, social and cozy consumer apps.",
       "tags": [
@@ -143,6 +150,7 @@
     },
     {
       "name": "chick",
+      "category": "animals",
       "file": "chick.glb",
       "description": "A sunny yellow chick with orange beak and feet. Beginners, learning and first-run screens.",
       "tags": [
@@ -163,6 +171,7 @@
     },
     {
       "name": "chonk",
+      "category": "characters",
       "file": "chonk.glb",
       "description": "An extra-wide, squishy chonk. Comfort, food, rest and anything that should feel soft.",
       "tags": [
@@ -183,6 +192,7 @@
     },
     {
       "name": "cloud",
+      "category": "characters",
       "file": "cloud.glb",
       "description": "A puffy sky-blue cloud. Storage, sync, weather and anything that uploads.",
       "tags": [
@@ -203,6 +213,7 @@
     },
     {
       "name": "coconut",
+      "category": "food",
       "file": "coconut.glb",
       "description": "A round coconut. Chill and tropical: travel, wellness and weekend apps.",
       "tags": [
@@ -223,6 +234,7 @@
     },
     {
       "name": "coffee",
+      "category": "objects",
       "file": "coffee.glb",
       "description": "A chubby coffee mug. The office favourite: productivity, focus and morning check-ins.",
       "tags": [
@@ -243,6 +255,7 @@
     },
     {
       "name": "cooker",
+      "category": "objects",
       "file": "cooker.glb",
       "description": "A pressure cooker with a whistle. Busy and dependable: cooking, timers and long tasks.",
       "tags": [
@@ -263,6 +276,7 @@
     },
     {
       "name": "dino",
+      "category": "animals",
       "file": "dino.glb",
       "description": "A chubby mint baby dinosaur. Kids, games and offline or error screens.",
       "tags": [
@@ -283,6 +297,7 @@
     },
     {
       "name": "elephant",
+      "category": "animals",
       "file": "elephant.glb",
       "description": "A baby elephant with big ears and a short trunk. Gentle and wise: memory, notes and family apps.",
       "tags": [
@@ -303,6 +318,7 @@
     },
     {
       "name": "frog",
+      "category": "animals",
       "file": "frog.glb",
       "description": "A little green frog with a pale belly. Habits, games, nature and growth apps.",
       "tags": [
@@ -323,6 +339,7 @@
     },
     {
       "name": "ghost",
+      "category": "characters",
       "file": "ghost.glb",
       "description": "A soft lavender ghost. Good for empty states, dark modes and playful 404 pages.",
       "tags": [
@@ -343,6 +360,7 @@
     },
     {
       "name": "girl",
+      "category": "people",
       "file": "girl.glb",
       "description": "A chibi girl with a hair bun. Friendly assistants, onboarding and community apps.",
       "tags": [
@@ -363,6 +381,7 @@
     },
     {
       "name": "kulhad",
+      "category": "objects",
       "file": "kulhad.glb",
       "description": "A clay kulhad of chai. Warm and cozy: breaks, focus timers and loading screens.",
       "tags": [
@@ -383,6 +402,7 @@
     },
     {
       "name": "mango",
+      "category": "food",
       "file": "mango.glb",
       "description": "A chubby mango, India's national fruit. Sweet and sunny: food, summer and rewards.",
       "tags": [
@@ -403,6 +423,7 @@
     },
     {
       "name": "otter",
+      "category": "animals",
       "file": "otter.glb",
       "description": "A baby otter with a cream face. Playful: chat, messaging and community apps.",
       "tags": [
@@ -423,6 +444,7 @@
     },
     {
       "name": "peacock",
+      "category": "animals",
       "file": "peacock.glb",
       "description": "A round baby peacock, India's national bird. Proud and colourful: creative, design and showcase apps.",
       "tags": [
@@ -443,6 +465,7 @@
     },
     {
       "name": "penguin",
+      "category": "animals",
       "file": "penguin.glb",
       "description": "A chubby navy penguin with a white face and belly. Winter, cold-storage and calm apps.",
       "tags": [
@@ -463,6 +486,7 @@
     },
     {
       "name": "robot",
+      "category": "characters",
       "file": "robot.glb",
       "description": "A round teal robot with an antenna ball. AI assistants, dev tools and automation.",
       "tags": [
@@ -483,6 +507,7 @@
     },
     {
       "name": "sloth",
+      "category": "animals",
       "file": "sloth.glb",
       "description": "A calm baby sloth. Slow loads, waiting screens and mindfulness apps.",
       "tags": [

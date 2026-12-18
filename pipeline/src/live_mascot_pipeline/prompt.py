@@ -28,5 +28,8 @@ SPIKE_SUBJECTS = [
 ]
 
 
-def build_prompt(subject: str, colour_a: str = "soft orange", colour_b: str = "cream white") -> str:
-    return TEMPLATE.format(subject=subject, colour_a=colour_a, colour_b=colour_b)
+def build_prompt(subject: str, colour_a: str = "soft orange", colour_b: str = "cream white",
+                 accessories: bool = False) -> str:
+    """accessories=True keeps a hat, scarf or bow that the subject itself asks for."""
+    prompt = TEMPLATE.format(subject=subject, colour_a=colour_a, colour_b=colour_b)
+    return prompt.removesuffix(", no accessories") if accessories else prompt

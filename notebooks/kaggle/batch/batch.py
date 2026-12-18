@@ -86,7 +86,8 @@ for entry in cat.templates:
         key = f"{entry.name}_{seed}"
         try:
             t0 = time.time()
-            rgb = t2i(build_prompt(entry.subject, *entry.prompt_colours), seed)
+            rgb = t2i(build_prompt(entry.subject, *entry.prompt_colours,
+                                   accessories=entry.accessories), seed)
             R["t2i"].append({"key": key, "s": round(time.time() - t0, 1), "ok": rgb is not None})
             if rgb is None:
                 continue

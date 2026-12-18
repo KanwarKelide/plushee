@@ -2,7 +2,7 @@ import { type CSSProperties, useEffect, useState } from 'react';
 import { Mascot } from 'plushee/react';
 import type { MascotState, Palette, PresetName } from 'plushee';
 import { snippet } from './snippet';
-import { TEMPLATES } from './templates';
+import { CATEGORIES, TEMPLATES } from './templates';
 
 const STATES: MascotState[] = ['idle', 'loading', 'error', 'success'];
 const REPO = 'https://github.com/KanwarKelide/plushee';
@@ -61,17 +61,22 @@ export function App() {
       </section>
 
       <section aria-label="Templates">
-        <ul className="strip">
-          {TEMPLATES.map((t) => (
-            <li key={t.name}>
-              <button aria-pressed={t.name === name} title={t.description} onClick={() => { touch(); setName(t.name); setPalette(null); }}>
-                <img src={`./thumbs/${t.name}.png`} alt="" width={96} height={96} loading="lazy" />
-                <span>{t.name}</span>
-              </button>
-            </li>
-          ))}
-        </ul>
         <p className="desc">{tpl.description}</p>
+        {CATEGORIES.map((c) => (
+          <div key={c.id} className="category">
+            <h2 id={`category-${c.id}`}>{c.label}</h2>
+            <ul className="strip" aria-labelledby={`category-${c.id}`}>
+              {c.templates.map((t) => (
+                <li key={t.name}>
+                  <button aria-pressed={t.name === name} title={t.description} onClick={() => { touch(); setName(t.name); setPalette(null); }}>
+                    <img src={`./thumbs/${t.name}.png`} alt="" width={96} height={96} loading="lazy" />
+                    <span>{t.name}</span>
+                  </button>
+                </li>
+              ))}
+            </ul>
+          </div>
+        ))}
       </section>
 
       <section className="code" aria-label="Use it">
@@ -83,7 +88,7 @@ export function App() {
       </section>
 
       <footer>
-        <p>The 25 templates were generated with FLUX.2 klein and TripoSG on free Kaggle GPUs, then hand-picked. Motion, face and materials are code in the npm package. <a href={`${REPO}/blob/main/LICENSES.md`}>Licences</a>.</p>
+        <p>The {TEMPLATES.length} templates were generated with FLUX.2 klein and TripoSG on free Kaggle GPUs, then hand-picked. Motion, face and materials are code in the npm package. <a href={`${REPO}/blob/main/LICENSES.md`}>Licences</a>.</p>
       </footer>
     </main>
   );

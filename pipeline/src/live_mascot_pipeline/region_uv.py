@@ -30,6 +30,18 @@ def _drop_rim(
     return out
 
 
+def _drop_specks(labels: np.ndarray, bbox: tuple[int, int, int, int]) -> np.ndarray:
+    """Relabel patches under 0.1% of the subject's box (a red fleck on a white brow)."""
+    out = labels.copy()
+    for value in (0, 1):
+        _, parts, stats, _ = cv2.connectedComponentsWithStats(
+            (labels == value).astype(np.uint8), connectivity=4)
+        small = stats[:, cv2.CC_STAT_AREA] < 0.001 * bbox[2] * bbox[3]
+        small[0] = False
+        out[small[parts]] = 1 - value
+    return out
+
+
 def _wrapped(labels: np.ndarray, inset: int = 3) -> np.ndarray:
     """Colour-b pixels that go round the back: a hat, scarf or cuff, not a belly or clock face.
 
@@ -44,7 +56,8 @@ def _wrapped(labels: np.ndarray, inset: int = 3) -> np.ndarray:
             k = min(inset, (x1 - x0 - 1) // 2)
             ends = [p for p in (parts[y, x0 + k], parts[y, x1 - 1 - k]) if p > 0]
             out[y, x0:x1] = np.isin(parts[y, x0:x1], ends)
-    return out
+    # A nose or cheek inside a wrapped part (a beard) is a front detail: the back has no hole.
+    return ndimage.binary_fill_holes(out)
 
 
 def vertex_regions(
@@ -59,6 +72,8 @@ def vertex_regions(
     mapping as anchors.anchors_from_uv with front "+z". Back faces read as the body colour;
     with `wrap`, colour-b parts that reach the side outline continue round the back.
     """
+    if wrap:
+        labels = _drop_specks(labels, bbox)
     labels = _drop_rim(labels, bbox, both=wrap)
     idx = ndimage.distance_transform_edt(labels < 0, return_distances=False, return_indices=True)
     filled = labels[idx[0], idx[1]].astype(np.uint8)

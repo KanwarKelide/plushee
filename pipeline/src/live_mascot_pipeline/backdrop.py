@@ -101,8 +101,10 @@ def backdrop_matte(
     subject = _largest(cv2.morphologyEx(subject.astype(np.uint8), cv2.MORPH_OPEN, ell) > 0)
     if subject[0].any() or subject[:, 0].any() or subject[:, -1].any():
         raise ValueError("subject touches image border: background not plain")
-    # Grey shadow left at the soles. Bluish pixels are paint (snow), black ones are shoes.
-    shadow = (subject & soles & _floor_like(lab) & (diff[..., 0] < 1)
+    # Shadow left at the soles, warmed by the feet's bounce light once it is darker than the
+    # backdrop. Bluish pixels are paint (snow), black ones are shoes.
+    warm = _floor_like(lab, max_chroma=26.0, max_hue=100.0) & (diff[..., 0] < -3)
+    shadow = (subject & soles & ((_floor_like(lab) & (diff[..., 0] < 1)) | warm)
               & (lab[..., 0] > 45) & (lab[..., 2] > -4))
     shadow = cv2.morphologyEx(shadow.astype(np.uint8), cv2.MORPH_OPEN, np.ones((3, 3), np.uint8))
     subject = _trim_sole_skirt(rgb, _largest(subject & (shadow == 0)))

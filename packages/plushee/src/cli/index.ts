@@ -4,7 +4,7 @@ import { MAX_GLB_BYTES } from '../contract/types';
 import { validateGlb } from '../validate/index';
 
 const USAGE = `usage:
-  plushee list [words ...] [--json] [--from <dir|url>]
+  plushee list [words ...] [--category <name>] [--json] [--from <dir|url>]
   plushee add <name> [--from <dir|url>] [--dest public/mascots] [--force]
   plushee validate <file.glb> [more.glb ...]
   plushee --help`;
@@ -21,7 +21,7 @@ function parseArgs(args: string[]): Parsed | string {
     if (a === '--help' || a === '-h') out.help = true;
     else if (a === '--force') out.force = true;
     else if (a === '--json') out.json = true;
-    else if (a === '--from' || a === '--dest') {
+    else if (a === '--from' || a === '--dest' || a === '--category') {
       const v = args[i + 1];
       if (v === undefined || v.startsWith('--')) return `flag ${a} needs a value`;
       out.values[a] = v;
@@ -56,6 +56,8 @@ async function fetchTemplate(from: string, name: string): Promise<Uint8Array> {
 
 export interface TemplateEntry {
   name: string;
+  /** Missing in indexes published before templates-v3. */
+  category?: string;
   description: string;
   tags: string[];
   palette: { a: string; b: string };
@@ -112,11 +114,29 @@ ${USAGE}`); return 1; }
     console.error(`could not read the template index: ${describeError(e)}`);
     return 1;
   }
-  const ranked = rankTemplates(templates, parsed.positionals.join(' '));
+  const wanted = parsed.values['--category']?.toLowerCase();
+  if (wanted !== undefined) {
+    const known = [...new Set(templates.flatMap((t) => t.category ?? []))];
+    if (!known.includes(wanted)) {
+      console.error(known.length ? `unknown category "${wanted}"; use one of: ${known.join(', ')}` : 'this template source has no categories');
+      return 1;
+    }
+    templates = templates.filter((t) => t.category === wanted);
+  }
+  const query = parsed.positionals.join(' ');
+  const ranked = rankTemplates(templates, query);
   if (parsed.json) {
-    console.log(JSON.stringify(ranked.map(({ name, description, tags, palette }) => ({ name, description, tags, palette })), null, 2));
-  } else {
-    for (const t of ranked) console.log(`${t.name.padEnd(10)} ${t.palette.a} ${t.palette.b}  ${t.description}`);
+    console.log(JSON.stringify(ranked.map(({ name, category, description, tags, palette }) => ({ name, category, description, tags, palette })), null, 2));
+    return 0;
+  }
+  const width = Math.max(10, ...ranked.map((t) => t.name.length));
+  const line = (t: TemplateEntry) => console.log(`${t.name.padEnd(width)} ${t.palette.a} ${t.palette.b}  ${t.description}`);
+  if (words(query).length > 0) ranked.forEach(line); // a search is ranked, so it stays one list
+  else {
+    for (const c of new Set(ranked.map((t) => t.category))) {
+      if (c) console.log(`\n${c}`);
+      ranked.filter((t) => t.category === c).forEach(line);
+    }
   }
   return 0;
 }

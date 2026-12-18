@@ -46,7 +46,8 @@ def _assemble(args: argparse.Namespace) -> int:
     rgb = np.asarray(Image.open(args.image).convert("RGB"))
     raw = trimesh.load(args.mesh, force="mesh")
     palette = Palette(a=args.palette[0], b=args.palette[1]) if args.palette else None
-    out = assemble(prep2d(rgb), raw, name=args.name, palette=palette, front=args.front)
+    prep = prep2d(rgb, matte=args.matte)
+    out = assemble(prep, raw, name=args.name, palette=palette, front=args.front)
     dest = Path(args.out)
     dest.write_bytes(out.glb)
     dest.with_suffix(".json").write_text(json.dumps(out.report, indent=2), encoding="utf-8")
@@ -109,6 +110,7 @@ def main(argv: list[str] | None = None) -> int:
     s.add_argument("--name", required=True)
     s.add_argument("--palette", nargs=2, metavar=("A", "B"), help="#rrggbb #rrggbb")
     s.add_argument("--front", choices=sorted(AXES), default="+z")
+    s.add_argument("--matte", choices=("flood", "backdrop"), default="flood")
     s.add_argument("--out", required=True)
     s.set_defaults(fn=_assemble)
     v = sub.add_parser("preview", help="contact sheet of every GLB in a folder")

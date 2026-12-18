@@ -16,6 +16,8 @@ def test_shipped_catalogue_is_valid():
     assert len(names) == len(set(names))
     index = json.loads((REPO / "templates" / "index.json").read_text(encoding="utf-8"))
     assert {t["name"] for t in index["templates"]} <= set(names)
+    category = {t.name: t.category for t in cat.templates}
+    assert all(t["category"] == category[t["name"]] for t in index["templates"])
 
 
 def test_pick_finalises_and_writes_index(tmp_path, monkeypatch):
@@ -36,6 +38,7 @@ def test_pick_finalises_and_writes_index(tmp_path, monkeypatch):
     idx = json.loads((tdir / "index.json").read_text())
     entry = idx["templates"][0]
     assert entry["name"] == "blob" and entry["file"] == "blob.glb"
+    assert entry["category"] == "characters"
     assert entry["palette"] == {"a": "#ff9466", "b": "#ffe6cf"}
     assert entry["bytes"] == len(b"glTF-placeholder")
     assert entry["source"] == {"seed": 2}
@@ -48,8 +51,9 @@ def test_pick_unknown_name_fails(tmp_path):
 
 def test_check_templates_finds_mismatches(tmp_path):
     (tmp_path / "index.json").write_text(json.dumps({"version": 1, "templates": [
-        {"name": "blob", "file": "blob.glb", "description": "d", "tags": ["t"],
-         "palette": {"a": "#ff9466", "b": "#ffe6cf"}, "bytes": 4, "source": {"seed": 1}}]}))
+        {"name": "blob", "category": "characters", "file": "blob.glb", "description": "d",
+         "tags": ["t"], "palette": {"a": "#ff9466", "b": "#ffe6cf"}, "bytes": 4,
+         "source": {"seed": 1}}]}))
     (tmp_path / "blob.glb").write_bytes(b"1234")
     (tmp_path / "extra.glb").write_bytes(b"1234")
     errors = T.check_templates(tmp_path, minimum=2)

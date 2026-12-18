@@ -18,6 +18,12 @@ def test_prompt_frames_for_3d():
     assert "round otter" in p and "soft orange" in p and "cream white" in p
 
 
+def test_accessories_flag_only_drops_the_ban():
+    plain = build_prompt("santa", "red", "white")
+    dressed = build_prompt("santa", "red", "white", accessories=True)
+    assert plain == dressed + ", no accessories"
+
+
 def test_spike_subjects_cover_shapes():
     assert len(SPIKE_SUBJECTS) == 10
     assert any("ghost" in s for s in SPIKE_SUBJECTS)

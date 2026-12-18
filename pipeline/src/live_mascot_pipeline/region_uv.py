@@ -8,11 +8,14 @@ import trimesh
 from scipy import ndimage
 
 
-def _drop_rim(labels: np.ndarray, bbox: tuple[int, int, int, int]) -> np.ndarray:
+def _drop_rim(
+    labels: np.ndarray, bbox: tuple[int, int, int, int], both: bool = False
+) -> np.ndarray:
     """Relabel the lit outline: a colour-b pixel in a band along the alpha edge takes the label
     just inside the band when that is colour a. Cream that continues inward stays cream.
     A colour-b part narrower than about two bands (~10 px at 1024 px: a thin beak tip or foot
-    seen edge-on) has no core of its own, so it is relabelled a as a whole. Accepted for v1."""
+    seen edge-on) has no core of its own, so it is relabelled a as a whole. Accepted for v1.
+    With `both`, a colour-a rim on a colour-b part is relabelled too (the side of a hat)."""
     subject = labels >= 0
     band = max(4, int(np.ceil(0.015 * bbox[2])))
     core = ndimage.binary_erosion(subject, iterations=band)
@@ -22,18 +25,70 @@ def _drop_rim(labels: np.ndarray, bbox: tuple[int, int, int, int]) -> np.ndarray
     inward = labels[near[0], near[1]]
     out = labels.copy()
     out[(labels == 1) & ~core & (inward == 0)] = 0
+    if both:
+        out[(labels == 0) & ~core & (inward == 1)] = 1
     return out
 
 
+def _drop_specks(labels: np.ndarray, bbox: tuple[int, int, int, int]) -> np.ndarray:
+    """Smooth away lines under ~2% of the subject's width, then relabel small patches.
+
+    Blush and crease shading on a pale face otherwise reads as flecks of the other colour. The
+    limit is 0.4% of the subject's box, or 1.5% for body colour fully inside colour b (a brow).
+    A patch on the outline is a real part: a gingerbread hand beyond its icing cuff.
+    """
+    near = ndimage.distance_transform_edt(labels < 0, return_distances=False, return_indices=True)
+    k = max(3, int(0.04 * bbox[2]) | 1)
+    smooth = cv2.medianBlur(labels[near[0], near[1]].astype(np.uint8), k)
+    out = np.where(labels >= 0, smooth, labels).astype(labels.dtype)
+    box = bbox[2] * bbox[3]
+    # Reach past the lit fringe (see _drop_rim), which can ring a hand in colour b.
+    reach = 2 * max(4, int(np.ceil(0.03 * bbox[2]))) + 1
+    rim = cv2.dilate((labels < 0).astype(np.uint8), np.ones((reach, reach), np.uint8)) > 0
+    for value in (0, 1):
+        _, parts, stats, _ = cv2.connectedComponentsWithStats(
+            (out == value).astype(np.uint8), connectivity=4)
+        limit = np.full(len(stats), 0.015 if value == 0 else 0.004)
+        limit[np.unique(parts[rim])] = 0.004
+        small = stats[:, cv2.CC_STAT_AREA] < limit * box
+        small[0] = False
+        out[small[parts]] = 1 - value
+    return out
+
+
+def _wrapped(labels: np.ndarray, inset: int = 3) -> np.ndarray:
+    """Colour-b pixels that go round the back: a hat, scarf or cuff, not a belly or clock face.
+
+    In each row, a colour-b pixel wraps if its connected part reaches either end of the row's run
+    of subject pixels. A scarf's hanging tail does not, so it stays on the front.
+    """
+    _, parts = cv2.connectedComponents((labels == 1).astype(np.uint8), connectivity=4)
+    out = np.zeros(labels.shape, bool)
+    for y in np.nonzero((parts > 0).any(axis=1))[0]:
+        step = np.diff(np.concatenate([[0], (labels[y] >= 0).astype(np.int8), [0]]))
+        for x0, x1 in zip(np.nonzero(step == 1)[0], np.nonzero(step == -1)[0], strict=True):
+            k = min(inset, (x1 - x0 - 1) // 2)
+            ends = [p for p in (parts[y, x0 + k], parts[y, x1 - 1 - k]) if p > 0]
+            out[y, x0:x1] = np.isin(parts[y, x0:x1], ends)
+    # A nose or cheek inside a wrapped part (a beard) is a front detail: the back has no hole.
+    return ndimage.binary_fill_holes(out)
+
+
 def vertex_regions(
-    mesh: trimesh.Trimesh, labels: np.ndarray, bbox: tuple[int, int, int, int]
+    mesh: trimesh.Trimesh,
+    labels: np.ndarray,
+    bbox: tuple[int, int, int, int],
+    wrap: bool = False,
 ) -> np.ndarray:
     """Per-vertex _REGION (float32 0/1) projected from the front reference image.
 
     u = 0 is the subject's left edge as the viewer sees it (-x), v = 0 its top (+y): the same
-    mapping as anchors.anchors_from_uv with front "+z".
+    mapping as anchors.anchors_from_uv with front "+z". Back faces read as the body colour;
+    with `wrap`, colour-b parts that reach the side outline continue round the back.
     """
-    labels = _drop_rim(labels, bbox)
+    if wrap:
+        labels = _drop_specks(labels, bbox)
+    labels = _drop_rim(labels, bbox, both=wrap)
     idx = ndimage.distance_transform_edt(labels < 0, return_distances=False, return_indices=True)
     filled = labels[idx[0], idx[1]].astype(np.uint8)
     filled = cv2.medianBlur(filled, 7)
@@ -45,7 +100,9 @@ def vertex_regions(
     py = np.clip(np.rint(y + t * (h - 1)), 0, filled.shape[0] - 1).astype(np.int64)
     reg = filled[py, px].astype(np.float32)
     normals = mesh.vertex_normals
-    reg[normals[:, 2] < 0.0] = 0.0  # back faces read as the body colour
+    back = normals[:, 2] < 0.0
+    unseen = _wrapped(labels)[idx[0], idx[1]][py, px].astype(np.float32) if wrap else reg * 0
+    reg[back] = unseen[back]
     # Front-facing but hidden from the front (under a chin or snout, behind a hand): the image
     # shows whatever covers them, so they read as the body colour too.
     front = np.nonzero(normals[:, 2] >= 0.0)[0]
@@ -53,7 +110,8 @@ def vertex_regions(
         eps = 1e-3 * float(np.ptp(v, axis=0).max())
         origins = v[front] + normals[front] * eps
         dirs = np.broadcast_to(np.array([0.0, 0.0, 1.0]), origins.shape)
-        reg[front[mesh.ray.intersects_any(origins, dirs)]] = 0.0
+        hidden = front[mesh.ray.intersects_any(origins, dirs)]
+        reg[hidden] = unseen[hidden]
     return reg
 
 

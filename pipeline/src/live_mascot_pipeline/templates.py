@@ -3,20 +3,26 @@
 from __future__ import annotations
 
 from pathlib import Path
+from typing import Literal
 
 from pydantic import BaseModel, Field
 
 from .contract import MAX_GLB_BYTES, Palette
 from .finalize import finalize
+from .prep import Matte
 
 NAME = r"^[a-z0-9-]+$"
+Category = Literal["festivals", "animals", "objects", "food", "people", "characters"]
 
 
 class CatalogueEntry(BaseModel):
     name: str = Field(pattern=NAME)
+    category: Category
     subject: str
     prompt_colours: tuple[str, str]
     palette: Palette
+    accessories: bool = False  # wears something: keep it, and paint it all the way round
+    matte: Matte = "flood"  # "backdrop" for white, pale blue or navy paint (see backdrop.py)
     tags: list[str] = Field(min_length=1)
     description: str
 
@@ -29,6 +35,7 @@ class Catalogue(BaseModel):
 
 class IndexEntry(BaseModel):
     name: str = Field(pattern=NAME)
+    category: Category
     file: str
     description: str
     tags: list[str] = Field(min_length=1)
@@ -61,8 +68,8 @@ def pick(glb_dir: Path, name: str, seed: int, templates_dir: Path) -> Path:
     index = _load_index(templates_dir / "index.json")
     others = [t for t in index.templates if t.name != name]
     others.append(IndexEntry(
-        name=name, file=dest.name, description=entry.description, tags=entry.tags,
-        palette=entry.palette, bytes=dest.stat().st_size, source={"seed": seed},
+        name=name, category=entry.category, file=dest.name, description=entry.description,
+        tags=entry.tags, palette=entry.palette, bytes=dest.stat().st_size, source={"seed": seed},
     ))
     index.templates = sorted(others, key=lambda t: t.name)
     (templates_dir / "index.json").write_text(index.model_dump_json(indent=2) + "\n",

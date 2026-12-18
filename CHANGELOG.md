@@ -6,6 +6,17 @@ Template mascots are versioned separately as GitHub releases (`templates-v1`, ..
 
 ## [Unreleased]
 
+## [0.3.0] - 2026-12-18
+
+### Added
+
+- 12 new festive template mascots in the `templates-v3` release (37 in all): santa, reindeer, christmas-tree, snowman, gingerbread, gift, stocking and jingle-bell for Christmas, plus party-popper, firework, midnight-clock and party-hat for New Year.
+- Every template has a category: `festivals`, `animals`, `objects`, `food`, `people` or `characters`. `plushee list` groups by it, `plushee list --category <name>` filters by it, and `--json` includes it.
+
+### Changed
+
+- `plushee add` and `plushee list` now read from the `templates-v3` release. `templates-v1` and `templates-v2` stay as they were.
+
 ## [0.2.0] - 2026-12-18
 
 ### Added
@@ -32,6 +43,7 @@ First public release.
 - 12 template mascots in the `templates-v1` release.
 - Agent skill: `npx skills add KanwarKelide/plushee`.
 
-[Unreleased]: https://github.com/KanwarKelide/plushee/compare/v0.2.0...HEAD
+[Unreleased]: https://github.com/KanwarKelide/plushee/compare/v0.3.0...HEAD
+[0.3.0]: https://github.com/KanwarKelide/plushee/compare/v0.2.0...v0.3.0
 [0.2.0]: https://github.com/KanwarKelide/plushee/compare/v0.1.0...v0.2.0
 [0.1.0]: https://github.com/KanwarKelide/plushee/releases/tag/v0.1.0

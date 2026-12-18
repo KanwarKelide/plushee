@@ -3,12 +3,16 @@
 from __future__ import annotations
 
 from dataclasses import dataclass
+from typing import Literal
 
 import numpy as np
 
+from .backdrop import backdrop_matte
 from .eyes import Eye, find_eyes, inpaint_marks
 from .matte import fg_bbox, flood_matte, to_rgba
 from .palette import two_colour_palette
+
+Matte = Literal["flood", "backdrop"]
 
 
 @dataclass(frozen=True)
@@ -21,8 +25,8 @@ class Prep:
     bbox: tuple[int, int, int, int]  # x, y, w, h of the subject
 
 
-def prep2d(rgb: np.ndarray) -> Prep:
-    alpha = flood_matte(rgb)
+def prep2d(rgb: np.ndarray, matte: Matte = "flood") -> Prep:
+    alpha = backdrop_matte(rgb) if matte == "backdrop" else flood_matte(rgb)
     eyes = find_eyes(rgb, alpha)
     clean = inpaint_marks(rgb, alpha)
     palette, labels = two_colour_palette(clean, alpha)

@@ -4,7 +4,7 @@ import pytest
 
 from live_mascot_pipeline.eyes import find_eyes, inpaint_marks
 from live_mascot_pipeline.matte import flood_matte
-from live_mascot_pipeline.palette import luminance
+from live_mascot_pipeline.palette import brightness
 
 from .conftest import EYE
 
@@ -31,7 +31,7 @@ def test_no_eyes_raises():
 def test_inpaint_removes_dark_marks(mascot_rgb):
     alpha = flood_matte(mascot_rgb)
     out = inpaint_marks(mascot_rgb, alpha)
-    lum = luminance(out.astype(np.float32))
+    lum = brightness(out.astype(np.float32))
     assert lum[alpha > 0].min() > 60
     assert np.array_equal(out[0, 0], mascot_rgb[0, 0])  # background untouched
 

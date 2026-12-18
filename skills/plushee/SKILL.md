@@ -23,7 +23,7 @@ Run:
 ```bash
 npx plushee list --json
 ```
-It prints every template with `name`, `description`, `tags` and default `palette` (`a` is the body colour, `b` the second colour: belly, face, accents). Add the user's own words after `list` to rank them, for example `npx plushee list cozy coffee app --json`.
+It prints every template with `name`, `category`, `description`, `tags` and default `palette` (`a` is the body colour, `b` the second colour: belly, face, accents). Add the user's own words after `list` to rank them, for example `npx plushee list cozy coffee app --json`. To see one group, add `--category` with `festivals`, `animals`, `objects`, `food`, `people` or `characters`.
 
 Choose the closest template yourself from the descriptions and tags. Tell the user which one in one line and why. If nothing is close, say so, pick the nearest, and offer a recolour. Custom generation from a prompt is not available yet; do not promise it and do not try to generate a model.
 

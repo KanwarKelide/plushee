@@ -191,6 +191,28 @@
       }
     },
     {
+      "name": "christmas-tree",
+      "category": "festivals",
+      "file": "christmas-tree.glb",
+      "description": "A round Christmas tree with a star on top. Festive home screens and December themes.",
+      "tags": [
+        "christmas-tree",
+        "tree",
+        "christmas",
+        "xmas",
+        "winter",
+        "green"
+      ],
+      "palette": {
+        "a": "#2f8f5b",
+        "b": "#ffd45c"
+      },
+      "bytes": 444720,
+      "source": {
+        "seed": 1
+      }
+    },
+    {
       "name": "cloud",
       "category": "characters",
       "file": "cloud.glb",
@@ -317,6 +339,28 @@
       }
     },
     {
+      "name": "firework",
+      "category": "festivals",
+      "file": "firework.glb",
+      "description": "A firework rocket ready to go. New Year countdowns, product launches and big releases.",
+      "tags": [
+        "firework",
+        "rocket",
+        "new-year",
+        "party",
+        "launch",
+        "blue"
+      ],
+      "palette": {
+        "a": "#3550b8",
+        "b": "#ffcf4a"
+      },
+      "bytes": 474104,
+      "source": {
+        "seed": 1
+      }
+    },
+    {
       "name": "frog",
       "category": "animals",
       "file": "frog.glb",
@@ -359,6 +403,51 @@
       }
     },
     {
+      "name": "gift",
+      "category": "festivals",
+      "file": "gift.glb",
+      "description": "A gift box with a huge bow. Rewards, referrals, birthdays and holiday offers.",
+      "tags": [
+        "gift",
+        "present",
+        "christmas",
+        "xmas",
+        "birthday",
+        "reward",
+        "red"
+      ],
+      "palette": {
+        "a": "#e2474b",
+        "b": "#ffd76a"
+      },
+      "bytes": 473632,
+      "source": {
+        "seed": 2
+      }
+    },
+    {
+      "name": "gingerbread",
+      "category": "festivals",
+      "file": "gingerbread.glb",
+      "description": "A gingerbread cookie with icing trim. Baking, recipes and cookie banners.",
+      "tags": [
+        "gingerbread",
+        "cookie",
+        "christmas",
+        "xmas",
+        "baking",
+        "brown"
+      ],
+      "palette": {
+        "a": "#b9713d",
+        "b": "#fff4e6"
+      },
+      "bytes": 447784,
+      "source": {
+        "seed": 1
+      }
+    },
+    {
       "name": "girl",
       "category": "people",
       "file": "girl.glb",
@@ -377,6 +466,29 @@
       "bytes": 445420,
       "source": {
         "seed": 3
+      }
+    },
+    {
+      "name": "jingle-bell",
+      "category": "festivals",
+      "file": "jingle-bell.glb",
+      "description": "A golden bell with a red bow. Notifications, reminders and holiday alerts.",
+      "tags": [
+        "jingle-bell",
+        "bell",
+        "christmas",
+        "xmas",
+        "notification",
+        "alert",
+        "gold"
+      ],
+      "palette": {
+        "a": "#f6bd3c",
+        "b": "#d9363e"
+      },
+      "bytes": 448236,
+      "source": {
+        "seed": 1
       }
     },
     {
@@ -422,6 +534,29 @@
       }
     },
     {
+      "name": "midnight-clock",
+      "category": "festivals",
+      "file": "midnight-clock.glb",
+      "description": "An alarm clock waiting for midnight. New Year countdowns, timers and deadlines.",
+      "tags": [
+        "midnight-clock",
+        "clock",
+        "alarm",
+        "new-year",
+        "countdown",
+        "time",
+        "blue"
+      ],
+      "palette": {
+        "a": "#34448f",
+        "b": "#ffd76a"
+      },
+      "bytes": 472760,
+      "source": {
+        "seed": 2
+      }
+    },
+    {
       "name": "otter",
       "category": "animals",
       "file": "otter.glb",
@@ -438,6 +573,50 @@
         "b": "#f2dcc2"
       },
       "bytes": 451500,
+      "source": {
+        "seed": 2
+      }
+    },
+    {
+      "name": "party-hat",
+      "category": "festivals",
+      "file": "party-hat.glb",
+      "description": "A round party guest in a tall hat. New Year, birthdays and anniversaries.",
+      "tags": [
+        "party-hat",
+        "new-year",
+        "party",
+        "birthday",
+        "celebrate",
+        "pink"
+      ],
+      "palette": {
+        "a": "#f0609a",
+        "b": "#ffdc5e"
+      },
+      "bytes": 473220,
+      "source": {
+        "seed": 2
+      }
+    },
+    {
+      "name": "party-popper",
+      "category": "festivals",
+      "file": "party-popper.glb",
+      "description": "A party popper bursting with confetti. New Year, launches, milestones and success screens.",
+      "tags": [
+        "party-popper",
+        "confetti",
+        "new-year",
+        "party",
+        "celebrate",
+        "purple"
+      ],
+      "palette": {
+        "a": "#7d5be0",
+        "b": "#ffd45c"
+      },
+      "bytes": 470344,
       "source": {
         "seed": 2
       }
@@ -485,6 +664,29 @@
       }
     },
     {
+      "name": "reindeer",
+      "category": "festivals",
+      "file": "reindeer.glb",
+      "description": "A baby reindeer with stubby antlers. Holiday deliveries, order tracking and winter launches.",
+      "tags": [
+        "reindeer",
+        "christmas",
+        "xmas",
+        "winter",
+        "animal",
+        "delivery",
+        "brown"
+      ],
+      "palette": {
+        "a": "#a5683c",
+        "b": "#f6e3c5"
+      },
+      "bytes": 450068,
+      "source": {
+        "seed": 1
+      }
+    },
+    {
       "name": "robot",
       "category": "characters",
       "file": "robot.glb",
@@ -506,6 +708,28 @@
       }
     },
     {
+      "name": "santa",
+      "category": "festivals",
+      "file": "santa.glb",
+      "description": "A chubby Santa with a floppy hat and a big beard. Christmas sales, gifting and holiday greetings.",
+      "tags": [
+        "santa",
+        "christmas",
+        "xmas",
+        "winter",
+        "gift",
+        "red"
+      ],
+      "palette": {
+        "a": "#d9363e",
+        "b": "#fff6ee"
+      },
+      "bytes": 473432,
+      "source": {
+        "seed": 2
+      }
+    },
+    {
       "name": "sloth",
       "category": "animals",
       "file": "sloth.glb",
@@ -524,6 +748,51 @@
       "bytes": 444064,
       "source": {
         "seed": 2
+      }
+    },
+    {
+      "name": "snowman",
+      "category": "festivals",
+      "file": "snowman.glb",
+      "description": "A snowman in a chunky scarf and bobble hat. Winter themes, loading screens and cold-weather apps.",
+      "tags": [
+        "snowman",
+        "christmas",
+        "xmas",
+        "winter",
+        "snow",
+        "cold",
+        "white"
+      ],
+      "palette": {
+        "a": "#eaf4ff",
+        "b": "#e0454a"
+      },
+      "bytes": 473440,
+      "source": {
+        "seed": 1
+      }
+    },
+    {
+      "name": "stocking",
+      "category": "festivals",
+      "file": "stocking.glb",
+      "description": "A Christmas stocking with a fluffy cuff. Surprise drops, wishlists and advent calendars.",
+      "tags": [
+        "stocking",
+        "sock",
+        "christmas",
+        "xmas",
+        "gift",
+        "red"
+      ],
+      "palette": {
+        "a": "#cf3a44",
+        "b": "#fff6ee"
+      },
+      "bytes": 473596,
+      "source": {
+        "seed": 1
       }
     }
   ]

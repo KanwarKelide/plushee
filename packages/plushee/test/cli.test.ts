@@ -147,6 +147,37 @@ describe('cli', () => {
     expect(await run(['list', '--from', templates])).toBe(0);
     expect(log.mock.calls.map((c) => String(c[0]).split(/\s+/)[0])).toEqual(['otter', 'robot']);
   });
+  const CATEGORISED = { ...INDEX, templates: [
+    { ...INDEX.templates[0]!, category: 'animals' },
+    { ...INDEX.templates[1]!, category: 'characters' },
+    { ...INDEX.templates[0]!, name: 'cat', category: 'animals' },
+  ] };
+  test('list groups by category, but keeps a search as one ranked list', async () => {
+    const { templates } = await withIndex(CATEGORISED);
+    const log = vi.spyOn(console, 'log').mockImplementation(() => {});
+    const firstWords = () => log.mock.calls.map((c) => String(c[0]).trim().split(/\s+/)[0]);
+    expect(await run(['list', '--from', templates])).toBe(0);
+    expect(firstWords()).toEqual(['animals', 'otter', 'cat', 'characters', 'robot']);
+    log.mockClear();
+    expect(await run(['list', 'robot', '--from', templates])).toBe(0);
+    expect(firstWords()).toEqual(['robot', 'otter', 'cat']);
+  });
+  test('list --category filters, and names the valid ones when it is unknown', async () => {
+    const { templates } = await withIndex(CATEGORISED);
+    const log = vi.spyOn(console, 'log').mockImplementation(() => {});
+    const err = vi.spyOn(console, 'error').mockImplementation(() => {});
+    expect(await run(['list', '--category', 'Animals', '--json', '--from', templates])).toBe(0);
+    const out = JSON.parse(String(log.mock.calls[0]![0])) as Array<{ name: string; category: string }>;
+    expect(out.map((t) => [t.name, t.category])).toEqual([['otter', 'animals'], ['cat', 'animals']]);
+    expect(await run(['list', '--category', 'cars', '--from', templates])).toBe(1);
+    expect(String(err.mock.calls[0]![0])).toMatch(/animals, characters/);
+  });
+  test('list --category on an index without categories says so', async () => {
+    const { templates } = await withIndex();
+    const err = vi.spyOn(console, 'error').mockImplementation(() => {});
+    expect(await run(['list', '--category', 'animals', '--from', templates])).toBe(1);
+    expect(String(err.mock.calls[0]![0])).toMatch(/no categories/);
+  });
   test('list reads index.json from a URL source', async () => {
     const fetchMock = vi.fn(async (_url: string) => new Response(JSON.stringify(INDEX), { status: 200 }));
     vi.stubGlobal('fetch', fetchMock);

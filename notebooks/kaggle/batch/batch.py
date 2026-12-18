@@ -92,7 +92,7 @@ for entry in cat.templates:
             if rgb is None:
                 continue
             Image.fromarray(rgb).save(f"{OUT}/t2i/{key}.png")
-            p = prep2d(rgb)
+            p = prep2d(rgb, matte=entry.matte)
             Image.fromarray(p.rgba).save(f"{OUT}/prep/{key}.png")
             preps[key] = (entry, p)
             R["prep"].append({"key": key, "ok": True})

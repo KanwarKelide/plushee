@@ -9,6 +9,7 @@ from pydantic import BaseModel, Field
 
 from .contract import MAX_GLB_BYTES, Palette
 from .finalize import finalize
+from .prep import Matte
 
 NAME = r"^[a-z0-9-]+$"
 Category = Literal["festivals", "animals", "objects", "food", "people", "characters"]
@@ -21,6 +22,7 @@ class CatalogueEntry(BaseModel):
     prompt_colours: tuple[str, str]
     palette: Palette
     accessories: bool = False  # the subject wears something: drop "no accessories"
+    matte: Matte = "flood"  # "backdrop" for white, pale blue or navy paint (see backdrop.py)
     tags: list[str] = Field(min_length=1)
     description: str
 

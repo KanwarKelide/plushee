@@ -4,7 +4,7 @@ Eye positions are returned normalised to the subject's bounding box (u from the 
 v from the top), so they can be raycast onto the 3D mesh's front projection.
 
 A mark is found in two steps. Pixels darker than `dark_thresh` are seeds. Soft studio light
-turns the lit part of a glossy black eye grey (luminance 60-120), so a fixed threshold only
+turns the lit part of a glossy black eye grey (brightness 60-120), so a fixed threshold only
 catches the shaded part: one eye of a pair can come out a fifth of its size. Each seed is
 therefore grown, inside a window around it, to an Otsu threshold between the mark and the skin
 around it. The grown marks give both the eye radius and the inpaint mask.
@@ -19,7 +19,7 @@ import numpy as np
 from scipy.ndimage import distance_transform_edt
 
 from .matte import fg_bbox
-from .palette import luminance
+from .palette import brightness
 
 
 @dataclass(frozen=True)
@@ -30,7 +30,7 @@ class Eye:
 
 
 def _dark_mask(rgb: np.ndarray, alpha: np.ndarray, dark_thresh: float) -> np.ndarray:
-    return ((alpha > 0) & (luminance(rgb.astype(np.float32)) < dark_thresh)).astype(np.uint8)
+    return ((alpha > 0) & (brightness(rgb.astype(np.float32)) < dark_thresh)).astype(np.uint8)
 
 
 def _grown_marks(
@@ -43,7 +43,7 @@ def _grown_marks(
     `creases`. Seeds as large as
     a body outline are skipped.
     """
-    lum = luminance(rgb.astype(np.float32))
+    lum = brightness(rgb.astype(np.float32))
     subject = alpha > 0
     seeds = _dark_mask(rgb, alpha, dark_thresh)
     _, _, w, h = fg_bbox(alpha)

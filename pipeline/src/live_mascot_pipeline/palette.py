@@ -15,8 +15,10 @@ import numpy as np
 CHROMA_CAP = 20.0
 
 
-def luminance(rgb: np.ndarray) -> np.ndarray:
-    return rgb[..., 0] * 0.299 + rgb[..., 1] * 0.587 + rgb[..., 2] * 0.114
+def brightness(rgb: np.ndarray) -> np.ndarray:
+    """Brightest channel: black eyes are low in all three, while shaded red, navy, green or brown
+    paint keeps one channel up. Luminance scored that paint as dark as an eye."""
+    return rgb.max(axis=-1)
 
 
 def two_colour_palette(
@@ -27,7 +29,7 @@ def two_colour_palette(
     Dark pixels (eyes, mouth) are excluded: they are facial marks the runtime redraws.
     Colour a is the larger cluster. Palette colours are each cluster's median RGB.
     """
-    px_mask = (alpha > 0) & (luminance(rgb.astype(np.float32)) >= dark_thresh)
+    px_mask = (alpha > 0) & (brightness(rgb.astype(np.float32)) >= dark_thresh)
     labels = np.full(alpha.shape, -1, np.int8)
     if not px_mask.any():
         raise ValueError("no colour pixels in subject")
@@ -38,15 +40,21 @@ def two_colour_palette(
     chroma = np.hypot(ab[:, 0], ab[:, 1])[:, None]
     pts = ab * np.minimum(1.0, CHROMA_CAP / np.maximum(chroma, 1e-6))
     c0 = np.median(pts, axis=0)
-    c1 = pts[int(np.argmax(((pts - c0) ** 2).sum(1)))]
-    centres = np.stack([c0, c1])
-    assign = np.zeros(pts.shape[0], np.int64)
-    for _ in range(iters):
-        d = ((pts[:, None, :] - centres[None, :, :]) ** 2).sum(-1)
-        assign = np.argmin(d, axis=1)
-        for k in (0, 1):
-            if np.any(assign == k):
-                centres[k] = pts[assign == k].mean(0)
+    # The farthest pixel can be a stray white edge, whose cluster stays tiny and hides the real
+    # second colour (a gift's ribbon). Start from nearer pixels too and keep the tightest split.
+    by_distance = np.argsort(((pts - c0) ** 2).sum(1), kind="stable")
+    best = np.inf
+    for q in (1.0, 0.98, 0.9, 0.75):
+        trial = np.stack([c0, pts[by_distance[int(q * (len(pts) - 1))]]])
+        for _ in range(iters):
+            d = ((pts[:, None, :] - trial[None, :, :]) ** 2).sum(-1)
+            near = np.argmin(d, axis=1)
+            for k in (0, 1):
+                if np.any(near == k):
+                    trial[k] = pts[near == k].mean(0)
+        spread = float(d.min(axis=1).sum())
+        if spread < 0.99 * best:
+            best, centres, assign = spread, trial, near
     counts = np.bincount(assign, minlength=2)
     # Effectively one colour: the second cluster is tiny, or the two chroma centres are close.
     if counts.min() < 0.02 * counts.sum() or np.hypot(*(centres[0] - centres[1])) < 6.0:

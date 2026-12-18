@@ -34,3 +34,11 @@ def test_single_colour_subject_duplicates():
     pal, labels = two_colour_palette(img, alpha)
     assert close(pal[0], (200, 50, 50)) and close(pal[1], (200, 50, 50))
     assert set(np.unique(labels)) <= {-1, 0, 1}
+
+
+def test_stray_white_edge_does_not_hide_the_second_colour():
+    rgb = np.full((100, 100, 3), (205, 45, 50), np.uint8)
+    rgb[:25] = (225, 180, 70)  # ribbon
+    rgb[:, 0] = (245, 245, 250)  # 1% white fringe, farther from the body than the ribbon is
+    _, labels = two_colour_palette(rgb, np.full((100, 100), 255, np.uint8))
+    assert (labels[:25, 1:] == 1).all() and (labels[25:, 1:] == 0).all()

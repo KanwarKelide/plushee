@@ -47,7 +47,7 @@
     "react-dom": "^19.0.0",
     "three": "^0.187.0",
     "tsup": "^8.3.0",
-    "typescript": "^5.7.0",
+    "typescript": "^7.1.2",
     "vitest": "^2.1.0"
   }
 }

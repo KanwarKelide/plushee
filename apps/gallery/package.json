@@ -13,11 +13,11 @@
     "test": "vitest run",
     "capture": "pnpm run build && node scripts/capture.mjs"
   },
-  "dependencies": { "plushee": "workspace:*", "react": "^19.0.0", "react-dom": "^19.0.0", "three": "^0.187.0" },
+  "dependencies": { "plushee": "workspace:*", "react": "^19.0.0", "react-dom": "^19.0.0", "three": "^0.188.0" },
   "devDependencies": {
     "@types/react": "^19.0.0",
     "@types/react-dom": "^19.0.0",
-    "@types/three": "^0.187.0",
+    "@types/three": "^0.188.0",
     "@vitejs/plugin-react": "^4.3.0",
     "playwright-core": "^1.66.0",
     "typescript": "^5.7.0",
